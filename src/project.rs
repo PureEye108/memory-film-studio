@@ -16,14 +16,14 @@ pub struct Project {
     pub items: Vec<Item>, pub events: Vec<Event>, pub area: Area, pub vi: bool,
     pub letter: String, pub title: String, pub year: String, pub over: String, pub under: String, pub ends: Vec<String>,
     pub decor: String, pub wood: String, pub music: Option<PathBuf>, pub music_from: f32, pub pace: usize, pub clip_sound: bool, pub steady: bool, pub per_event: usize,
-    pub islands: bool, pub names: bool, pub rivers: bool, pub provinces: bool, pub gap_h: f32, pub gap_km: f32, pub follow: bool,
+    pub islands: bool, pub names: bool, pub rivers: bool, pub provinces: bool, pub gap_h: f32, pub gap_km: f32, pub follow: bool, pub style: String,
 }
 impl PartialEq for Item { fn eq(&self, o: &Item) -> bool { self.path == o.path && self.time == o.time && self.lat == o.lat && self.lon == o.lon && self.focus == o.focus } }
 impl Default for Project {
     fn default() -> Self {
         let vi = crate::lang::current() == "vi"; let l = crate::lang::current(); let t = |k: &str| in_lang(k, l);
         Project { items: vec![], events: vec![], area: Area { kind: "auto".into(), name: String::new(), bb: [100.6, 7.6, 115.3, 23.8] }, vi, letter: t(LETTER), title: t(TITLE), year: String::new(), over: String::new(), under: if vi { TITLE.into() } else { String::new() }, ends: vec![t(THANKS)],
-            decor: "flowers".into(), wood: "light".into(), music: None, music_from: 0., pace: 0, clip_sound: false, steady: true, per_event: 4, islands: true, names: true, rivers: true, provinces: false, gap_h: 30., gap_km: 45., follow: true }
+            decor: "flowers".into(), wood: "light".into(), music: None, music_from: 0., pace: 0, clip_sound: false, steady: true, per_event: 4, islands: true, names: true, rivers: true, provinces: false, gap_h: 30., gap_km: 45., follow: true, style: "map".into() }
     }
 }
 const LETTER: &str = "Dear friends,\nthis is our journey."; const TITLE: &str = "Our Year Together"; const THANKS: &str = "Thank you\nfor all these days together.";
@@ -104,7 +104,7 @@ impl Project {
         f(LETTER, &mut self.letter); f(TITLE, &mut self.title); for e in &mut self.ends { f(THANKS, e); } if !self.vi && self.under == self.title { self.under.clear(); }
     }
     pub fn save(&self, p: &std::path::Path) -> Result<(), String> { let t = p.with_extension("tmp"); std::fs::write(&t, serde_json::to_vec_pretty(self).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?; std::fs::rename(&t, p).map_err(|e| e.to_string()) }
-    pub fn load(p: &std::path::Path) -> Result<Project, String> { let mut q: Project = serde_json::from_slice(&std::fs::read(p).map_err(|e| e.to_string())?).map_err(|e| trf("This project file can't be read: {0}", &[format!("{}", e)]))?; let n = q.items.len(); for e in &mut q.events { e.items.retain(|i| *i < n); e.picks.retain(|i| *i < n); if e.clip.map_or(false, |i| i >= n) { e.clip = None; } } Ok(q) }
+    pub fn load(p: &std::path::Path) -> Result<Project, String> { let mut q: Project = serde_json::from_slice(&std::fs::read(p).map_err(|e| e.to_string())?).map_err(|e| trf("This project file can't be read: {0}", &[format!("{}", e)]))?; if let Some(m) = q.music.as_deref().and_then(crate::music::find_again) { q.music = Some(m); } let n = q.items.len(); for e in &mut q.events { e.items.retain(|i| *i < n); e.picks.retain(|i| *i < n); if e.clip.map_or(false, |i| i >= n) { e.clip = None; } } Ok(q) }
 }
 fn camera_folder(s: &str) -> bool { let f = fold(s); let k: String = f.chars().filter(|c| c.is_alphanumeric()).collect(); ["dcim", "camera", "photos", "photo", "pictures", "images", "image", "video", "videos", "download", "downloads", "whatsappimages", "whatsappvideo", "screenshots", "new folder", "export", "exports", "selected", "jpeg", "jpg", "raw", "edited", "zalo"].iter().any(|x| k == x.replace(' ', "")) || (k.len() == 8 && k[..3].chars().all(|c| c.is_ascii_digit())) }
 fn clean_title(s: &str) -> String {

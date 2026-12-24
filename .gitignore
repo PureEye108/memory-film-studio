@@ -7,3 +7,4 @@ t/
 /tools/
 *.journey
 *.mp4
+!docs/video/*.mp4

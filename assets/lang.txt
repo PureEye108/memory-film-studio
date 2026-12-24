@@ -75,7 +75,7 @@ No place yet|Chưa có địa điểm|Pas encore de lieu|Aún sin lugar|Noch kei
 {0}  (a guess, please check)|{0}  (đoán, xin kiểm tra lại)|{0}  (supposé, à vérifier)|{0}  (supuesto, compruébelo)|{0}  (vermutet, bitte prüfen)
 Remove|Bỏ|Retirer|Quitar|Entfernen
 type a town, province or country…|gõ tên thành phố, tỉnh hoặc nước…|tapez une ville, une région ou un pays…|escriba una ciudad, provincia o país…|Stadt, Region oder Land eingeben…
-Nothing found. Try another spelling, or download detailed names in step 3.|Không tìm thấy. Thử cách viết khác, hoặc tải thêm địa danh ở bước 3.|Rien trouvé. Essayez une autre orthographe ou téléchargez les noms détaillés à l'étape 3.|No se encontró nada. Pruebe otra escritura o descargue nombres detallados en el paso 3.|Nichts gefunden. Andere Schreibweise versuchen oder in Schritt 3 genauere Namen laden.
+Nothing found. Try another spelling, or download detailed names in step 4.|Không tìm thấy. Thử cách viết khác, hoặc tải thêm địa danh ở bước 4.|Rien trouvé. Essayez une autre orthographe ou téléchargez les noms détaillés à l'étape 4.|No se encontró nada. Pruebe otra escritura o descargue nombres detallados en el paso 4.|Nichts gefunden. Andere Schreibweise versuchen oder in Schritt 4 genauere Namen laden.
 On the map|Trên bản đồ|Sur la carte|En el mapa|Auf der Karte
 Travel there by|Đi đến bằng|S'y rendre en|Ir en|Anreise mit
 Plane|Máy bay|Avion|Avión|Flugzeug
@@ -161,7 +161,6 @@ Start at|Bắt đầu từ|Commencer à|Empezar en|Beginnen bei
 Let photos arrive on the beat|Cho ảnh xuất hiện theo nhịp nhạc|Faire arriver les photos en rythme|Que las fotos lleguen al ritmo|Fotos im Takt erscheinen lassen
 Listen|Nghe|Écouter|Escuchar|Anhören
 No music chosen yet.|Chưa chọn nhạc.|Pas encore de musique.|Aún no hay música.|Noch keine Musik gewählt.
-Choose music…|Chọn nhạc…|Choisir une musique…|Elegir música…|Musik auswählen…
 Style|Phong cách|Style|Estilo|Stil
 Speed|Tốc độ|Vitesse|Velocidad|Tempo
 Photos per event|Số ảnh mỗi sự kiện|Photos par événement|Fotos por evento|Fotos pro Ereignis
@@ -174,7 +173,7 @@ Dates and country names in the film|Ngày và tên nước trong phim|Dates et n
 Make the video|Làm video|Créer la vidéo|Crear el vídeo|Video erstellen
 Length: {0}|Độ dài: {0}|Durée : {0}|Duración: {0}|Länge: {0}
 {0} events, {1} photos, {2} clips|{0} sự kiện, {1} ảnh, {2} đoạn phim|{0} événements, {1} photos, {2} extraits|{0} eventos, {1} fotos, {2} clips|{0} Ereignisse, {1} Fotos, {2} Clips
-No music chosen (step 4).|Chưa chọn nhạc (bước 4).|Pas de musique (étape 4).|Sin música (paso 4).|Keine Musik gewählt (Schritt 4).
+No music chosen (step 5).|Chưa chọn nhạc (bước 5).|Pas de musique (étape 5).|Sin música (paso 5).|Keine Musik gewählt (Schritt 5).
 Size|Kích cỡ|Taille|Tamaño|Größe
 Full HD 1080p|Full HD 1080p|Full HD 1080p|Full HD 1080p|Full HD 1080p
 Also a small copy for Zalo or WhatsApp|Thêm bản nhỏ để gửi Zalo hoặc WhatsApp|Aussi une petite copie pour Zalo ou WhatsApp|También una copia pequeña para Zalo o WhatsApp|Auch eine kleine Kopie für Zalo oder WhatsApp
@@ -282,3 +281,47 @@ Dear friends,\nthis is our journey.|Các anh chị em thân mến,\nđây là h�
 Our Year Together|Một năm bên nhau|Notre année ensemble|Nuestro año juntos|Unser gemeinsames Jahr
 Thank you\nfor all these days together.|Cảm ơn tất cả\nvì những ngày bên nhau.|Merci\npour tous ces jours ensemble.|Gracias\npor todos estos días juntos.|Danke\nfür all die gemeinsamen Tage.
 Contact|Liên hệ|Contact|Contacto|Kontakt
+Setting the scene…|Đang dựng cảnh…|Mise en place du décor…|Preparando la escena…|Die Szene wird aufgebaut…
+Choose the film style|Chọn kiểu phim|Choisissez le style du film|Elija el estilo de la película|Filmstil wählen
+The same photos and words work in every style. You can change it at any time.|Cùng ảnh và lời đó dùng được cho mọi kiểu. Bạn đổi lúc nào cũng được.|Les mêmes photos et textes vont avec tous les styles. Vous pouvez en changer à tout moment.|Las mismas fotos y textos sirven para todos los estilos. Puede cambiarlo cuando quiera.|Dieselben Fotos und Texte passen zu jedem Stil. Sie können ihn jederzeit ändern.
+See it with my photos|Xem thử với ảnh của tôi|Voir avec mes photos|Verlo con mis fotos|Mit meinen Fotos ansehen
+The small pictures above show sample photos.|Các hình nhỏ ở trên dùng ảnh mẫu.|Les petites images ci-dessus montrent des photos d'exemple.|Las imágenes de arriba muestran fotos de ejemplo.|Die kleinen Bilder oben zeigen Beispielfotos.
+Your film style shows no map, so this page is not used.|Kiểu phim bạn chọn không có bản đồ, nên trang này không dùng đến.|Le style choisi n'affiche pas de carte : cette page ne sert donc pas.|El estilo elegido no muestra ningún mapa, así que esta página no se usa.|Ihr Filmstil zeigt keine Karte, diese Seite wird also nicht gebraucht.
+Use the journey map style|Dùng kiểu bản đồ hành trình|Utiliser le style carte de voyage|Usar el estilo mapa de viaje|Stil „Reisekarte“ verwenden
+Rhythm and clips|Nhịp phim và video|Rythme et vidéos|Ritmo y vídeos|Tempo und Videos
+Style: {0}|Kiểu: {0}|Style : {0}|Estilo: {0}|Stil: {0}
+Journey map|Bản đồ hành trình|Carte de voyage|Mapa de viaje|Reisekarte
+A paper map on a wooden table. A van or a paper plane travels from place to place.|Bản đồ giấy trên bàn gỗ. Chiếc xe hay máy bay giấy đi từ nơi này sang nơi khác.|Une carte en papier sur une table en bois. Un van ou un avion en papier va d'un lieu à l'autre.|Un mapa de papel sobre una mesa de madera. Una furgoneta o un avión de papel va de un lugar a otro.|Eine Papierkarte auf einem Holztisch. Ein Bus oder Papierflieger reist von Ort zu Ort.
+Photo garland|Dây ảnh treo|Guirlande de photos|Guirnalda de fotos|Fotogirlande
+Photos hang on a string with warm little lamps. Good for Christmas, birthdays and thank-you films.|Ảnh treo trên dây cùng những bóng đèn ấm. Hợp với Giáng sinh, sinh nhật và phim cảm ơn.|Les photos pendent à un fil avec de petites lampes chaudes. Pour Noël, un anniversaire ou un merci.|Las fotos cuelgan de una cuerda con lucecitas cálidas. Para Navidad, cumpleaños o dar las gracias.|Fotos hängen an einer Schnur mit warmen Lämpchen. Schön für Weihnachten, Geburtstage und Dankesfilme.
+River lanterns|Hoa đăng trên sông|Lanternes sur la rivière|Farolillos en el río|Lichter auf dem Fluss
+Photos float by as glowing lanterns on a night river.|Ảnh trôi như những chiếc hoa đăng sáng trên dòng sông đêm.|Les photos flottent comme des lanternes sur une rivière la nuit.|Las fotos flotan como farolillos en un río de noche.|Fotos treiben als leuchtende Laternen auf einem nächtlichen Fluss.
+Pop-up book|Sách dựng hình|Livre animé|Libro desplegable|Pop-up-Buch
+Pages turn, and houses, hills and photos stand up from the paper.|Trang sách lật, rồi nhà, đồi núi và ảnh dựng lên từ mặt giấy.|Les pages tournent ; maisons, collines et photos se dressent sur le papier.|Pasan las páginas y se levantan casas, colinas y fotos del papel.|Seiten blättern um, und Häuser, Hügel und Fotos stehen aus dem Papier auf.
+Travel sketchbook|Sổ vẽ du lịch|Carnet de croquis|Cuaderno de dibujo|Reise-Skizzenbuch
+A pencil draws each picture, colour flows in, then it becomes the photo.|Bút chì vẽ từng cảnh, màu loang vào, rồi thành ảnh thật.|Un crayon dessine chaque image, la couleur arrive, puis la photo apparaît.|Un lápiz dibuja cada imagen, llega el color y se convierte en la foto.|Ein Bleistift zeichnet jedes Bild, Farbe fließt hinein, dann wird es zum Foto.
+Train window|Cửa sổ tàu hỏa|Fenêtre du train|Ventana del tren|Zugfenster
+You sit by the window. Places and photos pass outside, from morning to evening.|Bạn ngồi bên cửa sổ. Cảnh vật và ảnh lướt qua, từ sáng đến chiều tối.|Vous êtes assis à la fenêtre. Lieux et photos défilent, du matin au soir.|Va sentado junto a la ventana. Pasan lugares y fotos, de la mañana a la noche.|Sie sitzen am Fenster. Orte und Fotos ziehen vorbei, vom Morgen bis zum Abend.
+Memory tree|Cây kỷ niệm|Arbre à souvenirs|Árbol de recuerdos|Erinnerungsbaum
+A tree grows. Every event is a branch, and photos open on it.|Một cái cây lớn lên. Mỗi sự kiện là một cành, ảnh nở ra trên cành.|Un arbre pousse. Chaque événement est une branche où s'ouvrent les photos.|Crece un árbol. Cada evento es una rama y en ella se abren las fotos.|Ein Baum wächst. Jedes Ereignis ist ein Ast, an dem sich Fotos öffnen.
+Star map|Bản đồ sao|Carte des étoiles|Mapa de estrellas|Sternenkarte
+Every photo is a star. At the end the stars draw a heart.|Mỗi tấm ảnh là một ngôi sao. Cuối phim, các vì sao vẽ thành trái tim.|Chaque photo est une étoile. À la fin, les étoiles dessinent un cœur.|Cada foto es una estrella. Al final, las estrellas dibujan un corazón.|Jedes Foto ist ein Stern. Am Ende zeichnen die Sterne ein Herz.
+Old slide show|Máy chiếu phim xưa|Diapositives d'autrefois|Diapositivas de antes|Alter Diaabend
+An old projector shows the photos on the wall, with soft clicks.|Chiếc máy chiếu cũ chiếu ảnh lên tường, có tiếng lách cách nhẹ.|Un vieux projecteur montre les photos au mur, avec de légers clics.|Un viejo proyector muestra las fotos en la pared, con suaves clics.|Ein alter Projektor zeigt die Fotos an der Wand, mit leisem Klicken.
+Walk through a gallery|Dạo phòng tranh|Promenade dans une galerie|Paseo por una galería|Gang durch eine Galerie
+A slow walk past big framed photos. Photos keep their full shape.|Đi chậm qua những bức ảnh lớn đóng khung. Ảnh giữ nguyên khung hình.|Une lente promenade devant de grandes photos encadrées, montrées en entier.|Un paseo tranquilo ante grandes fotos enmarcadas, que se ven enteras.|Ein ruhiger Gang vorbei an großen gerahmten Fotos, ganz ohne Beschnitt.
+Choose my own music…|Chọn nhạc của tôi…|Choisir ma propre musique…|Elegir mi propia música…|Eigene Musik wählen…
+Free music from the app|Nhạc miễn phí của ứng dụng|Musique gratuite de l'application|Música gratuita de la aplicación|Freie Musik aus der App
+★ suits your film style. The number is beats per minute. You may use this music anywhere, also on YouTube.|★ hợp với kiểu phim của bạn. Con số là số nhịp mỗi phút. Bạn được dùng nhạc này ở mọi nơi, kể cả YouTube.|★ va bien avec votre style de film. Le nombre indique les battements par minute. Musique libre partout, aussi sur YouTube.|★ combina con su estilo de película. El número son pulsaciones por minuto. Puede usar esta música donde quiera, también en YouTube.|★ passt zu Ihrem Filmstil. Die Zahl nennt die Schläge pro Minute. Sie dürfen diese Musik überall verwenden, auch auf YouTube.
+calm piano, gentle strings|piano êm, đàn dây nhẹ|piano calme, cordes douces|piano tranquilo, cuerdas suaves|ruhiges Klavier, sanfte Streicher
+quiet Asian zither and flute|tiếng tranh và sáo tĩnh lặng|cithare et flûte asiatiques, paisible|cítara y flauta asiáticas, sereno|stille asiatische Zither und Flöte
+floating, dreamy, very slow|bay bổng, mơ màng, rất chậm|aérien, rêveur, très lent|flotante, soñador, muy lento|schwebend, verträumt, sehr langsam
+music box waltz, childhood|điệu valse hộp nhạc, tuổi thơ|valse de boîte à musique, enfance|vals de caja de música, infancia|Spieluhr-Walzer, Kindheit
+guitar and light rhythm, travel|guitar, nhịp nhẹ, đi xa|guitare et rythme léger, voyage|guitarra y ritmo ligero, viaje|Gitarre und leichter Rhythmus, Reise
+bells and sleigh bells, Christmas|chuông và lục lạc, Giáng sinh|cloches et grelots, Noël|campanas y cascabeles, Navidad|Glocken und Schellen, Weihnachten
+marimba and soft train rhythm|marimba, nhịp tàu êm|marimba et doux rythme de train|marimba y suave ritmo de tren|Marimba und sanfter Zugrhythmus
+ukulele and claps, cheerful|ukulele và vỗ tay, vui tươi|ukulélé et claps, joyeux|ukelele y palmas, alegre|Ukulele und Klatschen, fröhlich
+warm piano and strings, touching|piano và đàn dây ấm, xúc động|piano et cordes chaleureux, émouvant|piano y cuerdas cálidos, emotivo|warmes Klavier und Streicher, bewegend
+strong steady beat, party|nhịp mạnh, đều, tiệc vui|rythme fort et régulier, fête|ritmo fuerte y constante, fiesta|kräftiger, gleichmäßiger Beat, Party
+accordion waltz, old times|điệu valse accordion, ngày xưa|valse à l'accordéon, autrefois|vals de acordeón, otros tiempos|Akkordeon-Walzer, alte Zeiten
+drums and strings, big and proud|trống và đàn dây, hào hùng|percussions et cordes, ample et fier|tambores y cuerdas, grande y orgulloso|Trommeln und Streicher, groß und stolz

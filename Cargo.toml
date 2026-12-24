@@ -1,10 +1,10 @@
 [package]
-name = "journey-map-video"
-version = "1.1.0"
+name = "memory-film-studio"
+version = "2.0.0"
 edition = "2021"
-description = "Turns photos and videos into a calm journey film on a paper map"
+description = "Turns photos and videos into calm films in ten styles"
 license = "MIT"
-repository = "https://github.com/PureEye108/journey-map-video"
+repository = "https://github.com/PureEye108/memory-film-studio"
 
 [dependencies]
 eframe = { version = "0.32", default-features = false, features = ["glow", "default_fonts"] }

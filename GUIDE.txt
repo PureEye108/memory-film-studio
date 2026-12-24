@@ -1,23 +1,25 @@
-JOURNEY MAP VIDEO
-=================
-Turns your photos and videos into a calm journey film on a wooden table:
-a map of your places, photos laid down one by one, travel by van or plane.
+MEMORY FILM STUDIO
+==================
+Turns your photos and videos into a calm film, in ten styles.
 It works offline and without AI. Your files are only read, never changed.
+Tieng Viet: xem huong dan co hinh tai
+  github.com/PureEye108/memory-film-studio/blob/main/docs/manual.vi.md
 
 START
-  Windows  Double-click  Journey Map Video.exe
+  Windows  Unpack everything, then double-click  Memory Film Studio.exe
            "Windows protected your PC" the first time: More info > Run anyway.
   Mac      Drag the app to Applications and open it. The first time, close the warning,
            then: System Settings > Privacy & Security > Open Anyway.
   Linux    Allow the file to run (chmod +x), then double-click.
   The warnings appear because the app is not signed.
   Language: top right. English, Tieng Viet, Francais, Espanol, Deutsch.
+  Keep the files that came with the app (tools, packs, music) beside it.
 
-THE FIVE STEPS
+THE SIX STEPS
   1 Photos          Drop folders or files. Photos, iPhone HEIC, camera RAW and videos.
   2 Sort            The app makes events by date and place, listed month by month.
                     Fix anything by hand:
-                      click a picture           in the video / not in the video
+                      click a picture           in the film / not in the film
                       Ctrl+click, Shift+click   mark pictures, then move them to another
                                                 event, make a new event, change the date
                       double-click              see it large; click a face to centre the cut
@@ -25,12 +27,13 @@ THE FIVE STEPS
                       Place                     type any town
                     "(guess)" beside a place means: please check it.
                     Undo and Redo are at the top.
-  3 Map             Automatic, a region (Vietnam, Europe, Asia, whole world ...), any
-                    country, or move and zoom by hand.
-                    Map packs: borders of provinces are included already. Village names
-                    for one country at a time can be downloaded here.
-  4 Text and music  Opening letter, title, closing cards, music, speed, style.
-  5 Make video      Look at the preview, then "Make the video".
+  3 Style           Ten film styles: journey map, photo garland, river lanterns, pop-up
+                    book, travel sketchbook, train window, memory tree, star map, old
+                    slide show, walk through a gallery. Change it at any time.
+  4 Map             Only for the journey map. Automatic, a region, any country, or by hand.
+  5 Text and music  Opening letter, title, closing cards, speed. 12 free music tracks,
+                    or your own music.
+  6 Make video      Look at the preview, then "Make the video".
 
 HOW IT FINDS DATE AND PLACE
   Date    camera information, then the file or folder name (2026-08-05, IMG_20260805),
@@ -43,21 +46,24 @@ HOW IT FINDS DATE AND PLACE
 FILES
   The app keeps its own data here (Project > Show the app's data folder):
     Windows  the "data" folder beside the app
-    Mac      Library/Application Support/Journey Map Video
-    Linux    ~/.local/share/journey-map-video
+    Mac      Library/Application Support/Memory Film Studio
+    Linux    ~/.local/share/memory-film-studio
+    (If you used Journey Map Video before, the old folder stays in use.)
   projects     "last session" is saved by itself every few seconds
   packs        map packs you downloaded
   cache        small pictures; you may delete this folder when the app is closed
   log.txt      details if something goes wrong
-  Keep the files that came with the app (tools, packs) beside it.
+
+MUSIC
+  The 12 tracks in the "music" folder are free (CC0). Use them in any video.
 
 CONTACT
   pureeye.art
-  Problems, ideas, new versions, source code:
-  github.com/PureEye108/journey-map-video
+  Problems, ideas, new versions, source code, manual with pictures:
+  github.com/PureEye108/memory-film-studio
 
 WITHOUT THE WINDOW
-  "Journey Map Video.exe" --auto "D:\Photos\2026" --area Vietnam --music song.mp3 --out film.mp4
+  "Memory Film Studio.exe" --auto "D:\Photos\2026" --style lanterns --music 2 --out film.mp4
 
 THANKS TO
   Natural Earth (map, public domain), world-atlas, GeoNames (place names, CC BY 4.0),

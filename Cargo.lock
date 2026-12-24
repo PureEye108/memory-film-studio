@@ -1451,27 +1451,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "journey-map-video"
-version = "1.1.0"
-dependencies = [
- "ab_glyph",
- "eframe",
- "flate2",
- "image",
- "jpeg-decoder",
- "kamadak-exif",
- "rayon",
- "rfd",
- "rustfft",
- "serde",
- "serde_json",
- "unicode-normalization",
- "wgpu",
- "winresource",
- "zip",
-]
-
-[[package]]
 name = "jpeg-decoder"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1601,6 +1580,27 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "488016bfae457b036d996092f6cb448677611ce4449e970ceaf42695203f218a"
 dependencies = [
  "autocfg",
+]
+
+[[package]]
+name = "memory-film-studio"
+version = "2.0.0"
+dependencies = [
+ "ab_glyph",
+ "eframe",
+ "flate2",
+ "image",
+ "jpeg-decoder",
+ "kamadak-exif",
+ "rayon",
+ "rfd",
+ "rustfft",
+ "serde",
+ "serde_json",
+ "unicode-normalization",
+ "wgpu",
+ "winresource",
+ "zip",
 ]
 
 [[package]]

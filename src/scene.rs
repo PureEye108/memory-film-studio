@@ -7,14 +7,15 @@ use std::sync::{atomic::{AtomicU64, Ordering::*}, Arc, Mutex};
 const RED: [u8; 3] = [178, 40, 44]; const NAVY: [u8; 3] = [30, 38, 92]; const BLUE: [u8; 3] = [30, 90, 170]; const INK: [u8; 3] = [48, 50, 66]; const PAPER: [u8; 3] = [250, 241, 226];
 fn ease_out(u: f64) -> f64 { 1. - (1. - u.min(1.)).powf(2.2) }
 
-pub enum Face { Ready(Arc<Tex>), Photo { path: std::path::PathBuf, focus: Option<[f32; 2]>, asp: f64, cap: String, small: Arc<Tex>, full: Mutex<(Option<Arc<Tex>>, u64)> } }
+pub mod styles;
+pub enum Face { Ready(Arc<Tex>), Photo { path: std::path::PathBuf, focus: Option<[f32; 2]>, asp: f64, cap: String, dress: styles::Dress, small: Arc<Tex>, full: Mutex<(Option<Arc<Tex>>, u64)> } }
 pub struct Card { pub x: f64, pub y: f64, pub w: f64, pub h: f64, pub r: f64, pub z: f64, pub t0: f64, face: Face, pub clip: Option<ClipOn> }
 pub struct ClipOn { pub path: std::path::PathBuf, pub from: f64, pub t0: f64, pub t1: f64, pub rect: [f64; 4], pub pw: usize, pub ph: usize, pub dive: bool, pub item: usize, pub sound: (std::path::PathBuf, f64), reader: Mutex<Option<Reader>> }
 struct Prop { t: Arc<Tex>, s: Arc<Tex>, x: f64, y: f64, w: f64, r: f64, z: f64 }
 struct Pop { t: Arc<Tex>, s: Arc<Tex>, x: f64, y: f64, w: f64, t0: f64 }
 struct Leg { fly: bool, p: Vec<[f64; 2]>, a: f64, b: f64 }
 struct Thread { a: [f64; 2], b: [f64; 2], t0: f64 }
-pub struct Scene { map: Arc<Tex>, wood: Arc<Tex>, pub proj: Proj, cards: Vec<Card>, props: Vec<Prop>, pops: Vec<Pop>, legs: Vec<Leg>, threads: Vec<Thread>, van: Pop, plane: Prop, path: Glide, gobo: Gobo, dives: Vec<[f64; 4]>, dust: Vec<[f32; 5]>, pub len: f64, pub info: Vec<(String, f64, f64)>, tick: AtomicU64, pub live: bool }
+pub struct Scene { map: Arc<Tex>, wood: Arc<Tex>, pub proj: Proj, cards: Vec<Card>, props: Vec<Prop>, pops: Vec<Pop>, legs: Vec<Leg>, threads: Vec<Thread>, van: Pop, plane: Prop, path: Glide, gobo: Gobo, dives: Vec<[f64; 4]>, dust: Vec<[f32; 5]>, pub len: f64, pub info: Vec<(String, f64, f64)>, tick: AtomicU64, pub live: bool, stage: Option<styles::Stage>, pub clicks: Vec<f64> }
 
 /// frames of one clip, read in order through ffmpeg
 struct Reader { ch: std::process::Child, i: i64, cur: Vec<u8>, last: Arc<Tex>, end: bool, made: i64 }
@@ -81,6 +82,7 @@ pub const PACE: [(&str, f64); 3] = [("Slow and calm", 0.98), ("Medium", 0.8), ("
 struct Job { path: std::path::PathBuf, focus: Option<[f32; 2]>, cap: String, asp: f64, w: f64, x: f64, y: f64, r: f64, z: f64, t0: f64, clip: Option<(f64, f64, f64, bool, usize)> }
 pub fn build(p: &Project, w: &World, beats: &Beats, quality: f64, pr: &media::Progress, steady: &(dyn Fn(usize, f64, f64) -> Option<std::path::PathBuf> + Sync)) -> Result<Scene, String> {
     let ev: Vec<&Event> = p.events.iter().filter(|e| e.on && (!e.picks.is_empty() || e.clip.is_some())).collect(); if ev.is_empty() { return Err(tr("There is nothing to show yet. Add photos, and keep at least one event switched on.").into()); }
+    if p.style != "map" { if let Some(s) = styles::index(&p.style) { return styles::build(p, s, &ev, beats, quality, pr, steady); } }
     let live = quality < 0.6; let proj = Proj::new(area_box(p, w)); let (mw, mh) = (proj.w, proj.h); let ld = 1.5; // a print needs 1.5 s to settle
     pr.say(tr("Painting the map…")); let ppu = (340. * quality).min((46e6 / (mw * mh)).sqrt()); let map = Arc::new(Tex::new(paint(p, w, &proj, ppu, true))); if pr.stop.load(Relaxed) { return Err("Stopped".into()); }
     let wd = image::load_from_memory(if p.wood == "dark" { include_bytes!("../assets/wood_dark.jpg") } else { include_bytes!("../assets/wood_light.jpg") }).map_err(|e| e.to_string())?.to_rgba8(); let mut wt = Tex::new(Img::from_rgba(&wd)); wt.reflect = true;
@@ -137,7 +139,7 @@ pub fn build(p: &Project, w: &World, beats: &Beats, quality: f64, pr: &media::Pr
     let made: Vec<Result<Card, String>> = jobs.into_par_iter().map(|j| {
         if pr.stop.load(Relaxed) { return Err("Stopped".into()); } let ck = j.clip; let pic = media::open_image(&j.path, if ck.is_some() { 900 } else { 620 }, ck.map_or(0., |c| c.0 as f32)).ok_or(trf("Can't open {0}", &[format!("{}", j.path.display())]))?; let pic = crop(&pic, j.asp, j.focus); let (im, rc) = polaroid(&pic, 440, j.asp, &j.cap); let small = Arc::new(Tex::new(im)); let h = j.w * small.aspect(); pr.done.fetch_add(1, Relaxed);
         let clip = ck.map(|(from, t0, t1, dive, item)| { let pw = if live { 640 } else if dive { 1920 } else { 1080 }; let ph = (pw as f64 * j.asp) as usize / 2 * 2; let (path, from) = match steady(item, from, t1 - t0 + 0.6) { Some(q) => (q, 0.), None => (j.path.clone(), from) }; ClipOn { sound: (j.path.clone(), ck.unwrap().0), path, from, t0, t1, rect: rc, pw, ph, dive, item, reader: Mutex::new(None) } });
-        Ok(Card { x: j.x, y: j.y, w: j.w, h, r: j.r, z: j.z, t0: j.t0, face: Face::Photo { path: j.path, focus: j.focus, asp: j.asp, cap: j.cap, small, full: Mutex::new((None, 0)) }, clip })
+        Ok(Card { x: j.x, y: j.y, w: j.w, h, r: j.r, z: j.z, t0: j.t0, face: Face::Photo { dress: styles::Dress::Polaroid, path: j.path, focus: j.focus, asp: j.asp, cap: j.cap, small, full: Mutex::new((None, 0)) }, clip })
     }).collect();
     for c in made { match c { Ok(c) => cards.push(c), Err(e) => { if pr.stop.load(Relaxed) { return Err(e); } log(&e); } } }
     cards.sort_by(|a, b| a.t0.total_cmp(&b.t0)); for (i, c) in cards.iter_mut().enumerate() { c.z += i as f64 * 1e-5; }
@@ -148,15 +150,15 @@ pub fn build(p: &Project, w: &World, beats: &Beats, quality: f64, pr: &media::Pr
         if p.decor == "christmas" { for (sx, sy) in [(-1f64, -1f64), (1., -1.), (-1., 1.), (1., 1.)] { let (x, y) = (halfw + 0.6, halfh - 0.6); let a = if sx < 0. { 30. * -sy } else { 180. - 30. * -sy }; props.push(prop("pine", sx * x, sy * y, 6.2, a, 0.15)); props.push(prop("pine2", sx * (x + 0.8), sy * (y - 3.4), 5.4, a + 40. * -sy * -sx, 0.15)); props.push(prop(if sx * sy > 0. { "red" } else { "gold" }, sx * (x - 0.4), sy * (y - 1.7), 1.9, 10., 0.4)); } } }
     let mut r = Rng(99991); for _ in 0..9 { r.f(); } let dust = (0..46).map(|_| [r.f(), r.f(), r.r(0.4, 1.), r.r(0., 6.28), r.r(1.2, 3.2)]).collect(); let (vt, vs) = sprite("van"); let (pt, ps) = sprite("plane");
     pops.sort_by(|a, b| a.y.total_cmp(&b.y));
-    Ok(Scene { map, wood: Arc::new(wt), proj, cards, props, pops, legs, threads, van: Pop { t: vt, s: vs, x: 0., y: 0., w: 0.62, t0: -9. }, plane: Prop { t: pt, s: ps, x: 0., y: 0., w: 1., r: 0., z: 1. }, path: Glide::new(keys, len), gobo: Gobo::new(3), dives, dust, len, info, tick: AtomicU64::new(0), live })
+    Ok(Scene { map, wood: Arc::new(wt), proj, cards, props, pops, legs, threads, van: Pop { t: vt, s: vs, x: 0., y: 0., w: 0.62, t0: -9. }, plane: Prop { t: pt, s: ps, x: 0., y: 0., w: 1., r: 0., z: 1. }, path: Glide::new(keys, len), gobo: Gobo::new(3), dives, dust, len, info, tick: AtomicU64::new(0), live, stage: None, clicks: vec![] })
 }
 impl Scene {
     pub fn clips(&self) -> Vec<&ClipOn> { self.cards.iter().filter_map(|c| c.clip.as_ref()).collect() }
     fn face(&self, c: &Card, px: f64, tick: u64) -> Arc<Tex> {
-        match &c.face { Face::Ready(t) => t.clone(), Face::Photo { path, focus, asp, cap, small, full } => {
+        match &c.face { Face::Ready(t) => t.clone(), Face::Photo { path, focus, asp, cap, dress, small, full } => {
             if self.live || px < 520. || c.clip.is_some() { if px < 300. { if let Ok(mut f) = full.try_lock() { if f.0.is_some() && tick > f.1 + 240 { f.0 = None; } } } return small.clone(); }
             let mut f = full.lock().unwrap(); f.1 = tick;
-            if f.0.is_none() { if let Some(i) = media::open_image(path, 2400, 0.) { let i = crop(&i, *asp, *focus); let pw = (i.width() as usize).clamp(440, 1900); f.0 = Some(Arc::new(Tex::new(polaroid(&i, pw, *asp, cap).0))); } }
+            if f.0.is_none() { if let Some(i) = media::open_image(path, 2400, 0.) { let i = crop(&i, *asp, *focus); let pw = (i.width() as usize).clamp(440, 1900); f.0 = Some(Arc::new(Tex::new(styles::dressed(*dress, &i, pw, *asp, cap).0))); } }
             f.0.clone().unwrap_or(small.clone()) } }
     }
     fn draw_card(&self, o: &mut Vec<Op>, cam: &Cam, c: &Card, t: f64, tick: u64) {
@@ -169,9 +171,9 @@ impl Scene {
     fn draw_prop(o: &mut Vec<Op>, cam: &Cam, p: &Prop, x: f64, y: f64, w: f64, r: f64, z: f64) { let (u, v) = rot(r); let h = w * p.t.aspect(); let k = w * p.s.w() / (p.s.w() - 80.); let kh = k * p.s.aspect(); let sz = |cx: f64, cy: f64, z: f64, w: f64, h: f64| Quad::new(cam, add([cx, cy, z], add(mul(u, -w / 2.), mul(v, -h / 2.))), mul(u, w), mul(v, h)); if let Some(q) = sz(x + 0.546 * z, y + 0.39 * z, 0.001, k, kh) { o.push(Op::Tex { q, t: p.s.clone(), op: 0.5, shade: 0. }); } if let Some(q) = sz(x, y, z * 0.3, w, h) { o.push(Op::Tex { q, t: p.t.clone(), op: 1., shade: 1. }); } }
     fn draw_pop(o: &mut Vec<Op>, cam: &Cam, p: &Pop, x: f64, y: f64, t: f64, ang: f64) { let u = (t - p.t0) / 1.7; if u <= 0. { return; } let a = (ang * ss(u)).max(2.).to_radians(); let h = p.w * p.t.aspect(); let b = [x - p.w / 2., y, 0.01]; let tp = add(b, [0., -a.cos() * h, a.sin() * h]); let uu = [p.w, 0., 0.];
         let t2 = [tp[0] + 0.42 * tp[2] * 1.2, tp[1] - 0.06 * tp[2], 0.005]; let (k, q) = (80. / (p.s.w() - 80.), 80. / (p.s.h() - 80.)); let dn = sub([b[0], b[1], 0.005], t2); let s0 = add(t2, add(mul(uu, -k / 2.), mul(dn, -q / 2.))); if let Some(m) = Quad::new(cam, s0, mul(uu, 1. + k), mul(dn, 1. + q)) { o.push(Op::Tex { q: m, t: p.s.clone(), op: 0.42 * (u as f32 * 3.).min(1.), shade: 0. }); } if let Some(m) = Quad::new(cam, tp, uu, sub(b, tp)) { o.push(Op::Tex { q: m, t: p.t.clone(), op: (u as f32 * 3.).min(1.), shade: 0.8 + 0.2 * (a.sin() as f32 + 0.05).min(1.) }); } }
-    fn line(cam: &Cam, p: &[[f64; 2]], z: f64, wd: f64, min: f32, c: [f32; 3], dash: bool) -> Op { let mut v: Vec<[f32; 3]> = vec![]; let k = cam.h as f32 / 1080.; let gap = if dash { 0. } else { 7. * k }; let q: Vec<_> = p.iter().filter_map(|q| cam.px([q[0], q[1], z])).collect(); for (i, (x, y, d)) in q.iter().enumerate() { let n = [*x as f32, *y as f32, ((wd * cam.f / d) as f32).max(min * k)]; if v.last().map_or(true, |l| (l[0] - n[0]).hypot(l[1] - n[1]) >= gap) || i + 1 == q.len() { v.push(n); } } Op::Line { p: v, c, dash } }
+    fn line(cam: &Cam, p: &[[f64; 2]], z: f64, wd: f64, min: f32, c: [f32; 3], dash: bool) -> Op { let mut v: Vec<[f32; 3]> = vec![]; let k = cam.h as f32 / 1080.; let gap = if dash { 0. } else { 7. * k }; let q: Vec<_> = p.iter().filter_map(|q| cam.px([q[0], q[1], z])).collect(); for (i, (x, y, d)) in q.iter().enumerate() { let n = [*x as f32, *y as f32, ((wd * cam.f / d) as f32).max(min * k)]; if v.last().map_or(true, |l| (l[0] - n[0]).hypot(l[1] - n[1]) >= gap) || i + 1 == q.len() { v.push(n); } } Op::Line { p: v, c, dash, op: 1. } }
     pub fn frame(&self, t: f64, w: usize, h: usize) -> Vec<[f32; 4]> {
-        let v = self.path.at(t); let cam = Cam::new(v[0], v[1], v[2], v[3].max(0.), v[4], w, h); let tick = self.tick.fetch_add(1, Relaxed); let dive = self.dives.iter().map(|d| ss((t - d[0]) / (d[1] - d[0])) * ss((d[3] - t) / (d[3] - d[2]))).fold(0., f64::max); let mut o: Vec<Op> = vec![]; let (mw, mh) = (self.proj.w, self.proj.h);
+        if let Some(s) = &self.stage { return s.frame(self, t, w, h); } let v = self.path.at(t); let cam = Cam::new(v[0], v[1], v[2], v[3].max(0.), v[4], w, h); let tick = self.tick.fetch_add(1, Relaxed); let dive = self.dives.iter().map(|d| ss((t - d[0]) / (d[1] - d[0])) * ss((d[3] - t) / (d[3] - d[2]))).fold(0., f64::max); let mut o: Vec<Op> = vec![]; let (mw, mh) = (self.proj.w, self.proj.h);
         if dive < 0.999 {
             // the table reaches as far as the camera sees
             let (g0, g1) = cam.ground(-0.02); let (gw, gh) = (g1[0] - g0[0], g1[1] - g0[1]); if let Some(q) = Quad::new(&cam, [g0[0], g0[1], -0.02], [gw, 0., 0.], [0., gh, 0.]) { o.push(Op::Tex { q: q.window([(g0[0] + 23.) / 46., (g0[1] + 15.5) / 31.], [gw / 46., gh / 31.]), t: self.wood.clone(), op: 1., shade: 1. }); }
@@ -189,7 +191,7 @@ impl Scene {
             if let Some((p, k, r, z)) = fly { Self::draw_prop(&mut o, &cam, &self.plane, p[0], p[1], k, r, z); }
             let sc = h as f32 / 1080.; let g = 1. - dive as f32; for m in &self.dust { let z = m[2]; let x = ((m[0] + cam.c[0] as f32 * 0.05 * z + t as f32 * 0.006).rem_euclid(1.1) - 0.05) * w as f32; let y = ((m[1] + cam.c[1] as f32 * 0.06 * z - t as f32 * 0.010 * z + 0.02 * (t as f32 * 0.6 + m[3]).sin()).rem_euclid(1.1) - 0.05) * h as f32; let l = (20. + 16. * (t as f32 * 1.3 + m[3]).sin()) * g; o.push(Op::Disc { x, y, r: m[4] * z * 2.2 * sc, c: [l, l * 0.85, l * 0.55], op: 1., soft: true }); }
         }
-        let fade = (t / 1.4).min((self.len - t) / 2.6).clamp(0., 1.) as f32; render(&cam, &o, &Look { gobo: &self.gobo, dive, t, fade })
+        let fade = (t / 1.4).min((self.len - t) / 2.6).clamp(0., 1.) as f32; render(&cam, &o, &Look { gobo: &self.gobo, dive, t, fade, leaf: 1., vig: 0.62, warm: [1.06, 1.0, 0.93], soft: 1. })
     }
     /// a finished frame; quick camera moves get a natural blur
     pub fn shot(&self, t: f64, w: usize, h: usize) -> Vec<u8> {

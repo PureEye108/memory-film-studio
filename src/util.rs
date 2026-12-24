@@ -78,6 +78,8 @@ pub fn km(a: (f64, f64), b: (f64, f64)) -> f64 {
     12742. * h.sqrt().min(1.).asin()
 }
 pub fn exe_dir() -> PathBuf { std::env::current_exe().ok().and_then(|p| p.parent().map(|q| q.to_path_buf())).unwrap_or_else(|| PathBuf::from(".")) }
+/// the folder under the app's name, or under its old name when that one is in use already
+fn named(d: PathBuf, new: &str, old: &str) -> PathBuf { let (a, b) = (d.join(new), d.join(old)); if !a.exists() && b.exists() { b } else { a } }
 /// Windows keeps everything beside the app; macOS and Linux have their own place for app data.
 fn data_root() -> &'static PathBuf {
     static R: std::sync::OnceLock<PathBuf> = std::sync::OnceLock::new();
@@ -85,11 +87,11 @@ fn data_root() -> &'static PathBuf {
         let env = |k: &str| std::env::var_os(k).filter(|v| !v.is_empty()).map(PathBuf::from);
         if let Some(p) = env("JOURNEY_MAP_DATA") { return p; }
         let home = env("HOME").unwrap_or_else(std::env::temp_dir);
-        if cfg!(target_os = "macos") { return home.join("Library/Application Support/Journey Map Video"); }
-        if cfg!(not(windows)) { return env("XDG_DATA_HOME").unwrap_or_else(|| home.join(".local/share")).join("journey-map-video"); }
+        if cfg!(target_os = "macos") { return named(home.join("Library/Application Support"), "Memory Film Studio", "Journey Map Video"); }
+        if cfg!(not(windows)) { return named(env("XDG_DATA_HOME").unwrap_or_else(|| home.join(".local/share")), "memory-film-studio", "journey-map-video"); }
         let d = exe_dir().join("data"); let t = d.join("write-test");
         let ok = std::fs::create_dir_all(&d).is_ok() && std::fs::write(&t, b"x").is_ok(); let _ = std::fs::remove_file(&t);
-        if ok { d } else { env("LOCALAPPDATA").unwrap_or_else(std::env::temp_dir).join("Journey Map Video") }
+        if ok { d } else { named(env("LOCALAPPDATA").unwrap_or_else(std::env::temp_dir), "Memory Film Studio", "Journey Map Video") }
     })
 }
 pub fn data_dir(sub: &str) -> PathBuf { let p = data_root().join(sub); let _ = std::fs::create_dir_all(&p); p }
@@ -100,7 +102,7 @@ pub fn videos_dir() -> PathBuf {
     let _ = std::fs::create_dir_all(&d); d
 }
 /// a file that came with the app: beside it, in the macOS bundle, or in a Linux share folder
-pub fn shipped(rel: &str) -> Option<PathBuf> { let e = exe_dir(); [e.clone(), e.join("../Resources"), e.join("../share/journey-map-video")].iter().map(|d| d.join(rel)).find(|p| p.exists()) }
+pub fn shipped(rel: &str) -> Option<PathBuf> { let e = exe_dir(); [e.clone(), e.join("../Resources"), e.join("../share/memory-film-studio")].iter().map(|d| d.join(rel)).find(|p| p.exists()) }
 pub fn tool(name: &str) -> Command {
     let f = format!("{name}{}", std::env::consts::EXE_SUFFIX);
     quiet(Command::new(shipped(&format!("tools/{f}")).or_else(|| shipped(&f)).unwrap_or_else(|| PathBuf::from(name))))

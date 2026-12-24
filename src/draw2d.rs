@@ -22,7 +22,7 @@ pub fn text(im: &mut Img, f: F, px: f32, x: f32, y: f32, anchor: f32, col: [u8; 
         if let Some(o) = q.outline_glyph(g.with_scale_and_position(sc(f, px), ab_glyph::point(cx, by))) { let b = o.px_bounds(); o.draw(|i, j, v| { let (a, b) = (b.min.x as i32 + i as i32, b.min.y as i32 + j as i32); put(im, a, b, col, v.min(1.) * op); }); }
         cx += q.h_advance(g); }
 }
-#[inline] pub fn put(im: &mut Img, x: i32, y: i32, c: [u8; 3], a: f32) { if x < 0 || y < 0 || x >= im.w as i32 || y >= im.h as i32 || a <= 0. { return; } let p = &mut im.p[y as usize * im.w + x as usize]; for n in 0..3 { p[n] = (p[n] as f32 + (c[n] as f32 - p[n] as f32) * a + 0.5) as u8; } }
+#[inline] pub fn put(im: &mut Img, x: i32, y: i32, c: [u8; 3], a: f32) { if x < 0 || y < 0 || x >= im.w as i32 || y >= im.h as i32 || a <= 0. { return; } let p = &mut im.p[y as usize * im.w + x as usize]; for n in 0..3 { p[n] = (p[n] as f32 + (c[n] as f32 - p[n] as f32) * a + 0.5) as u8; } p[3] = (p[3] as f32 + (255. - p[3] as f32) * a + 0.5) as u8; }
 pub fn wrap(f: F, px: f32, s: &str, max: f32) -> Vec<String> { let mut o = vec![]; for l in s.lines() { let mut c = String::new(); for w in l.split_whitespace() { let t = if c.is_empty() { w.to_string() } else { format!("{c} {w}") }; if width(f, px, &t) > max && !c.is_empty() { o.push(c); c = w.into(); } else { c = t; } } o.push(c); } o }
 /// smooth random field with mean 0 and spread 1; sy/sx = size of the blobs in pixels
 pub struct Noise { g: Vec<f32>, w: usize, h: usize, sx: f32, sy: f32 }

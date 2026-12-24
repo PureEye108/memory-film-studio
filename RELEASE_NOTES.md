@@ -1,8 +1,9 @@
-**New in 1.1.0**
+**New in 2.0.0: Journey Map Video is now Memory Film Studio**
 
-- Now for Windows, Windows on ARM, Mac (Apple chip and Intel) and Linux
-- Five languages: English, Tiếng Việt, Français, Español, Deutsch (top right)
-- Contact page with links to pureeye.art and GitHub
+- **Ten film styles** instead of one: journey map, photo garland, river lanterns, pop-up book, travel sketchbook, train window, memory tree, star map, old slide show, walk through a gallery. Pick one from small moving pictures.
+- **Twelve free music tracks** in the app, made for it. Use them in any video, also on YouTube.
+- A manual with pictures and videos, in [English](https://github.com/PureEye108/memory-film-studio/blob/main/docs/manual.md) and [Tiếng Việt](https://github.com/PureEye108/memory-film-studio/blob/main/docs/manual.vi.md)
+- Projects made with Journey Map Video still open
 
 **Which file?**
 
@@ -16,6 +17,6 @@
 
 The app is not signed, so the computer warns you the first time. Windows: *More info → Run anyway*. Mac: *System Settings → Privacy & Security → Open Anyway*.
 
-**Tiếng Việt:** chọn tệp cho máy của bạn ở bảng trên. Lần đầu mở, máy có thể cảnh báo vì ứng dụng chưa được ký: làm như hướng dẫn ở trên. Chọn tiếng Việt ở góc trên bên phải.
+**Tiếng Việt:** bản 2 có mười kiểu phim và mười hai bản nhạc miễn phí. Chọn tệp cho máy của bạn ở bảng trên. Lần đầu mở, máy có thể cảnh báo vì ứng dụng chưa được ký: làm như hướng dẫn ở trên. Chọn tiếng Việt ở góc trên bên phải.
 
 FFmpeg (GPL) is included as a separate program; see the licences in each download.

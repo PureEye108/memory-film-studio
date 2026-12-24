@@ -58,5 +58,5 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { pattern: 'app-*', path: dist, merge-multiple: true }
       - run: cd dist && sha256sum * > SHA256SUMS.txt && cat SHA256SUMS.txt
-      - run: gh release create "$GITHUB_REF_NAME" dist/* --title "Journey Map Video ${GITHUB_REF_NAME#v}" --notes-file RELEASE_NOTES.md
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --title "Memory Film Studio ${GITHUB_REF_NAME#v}" --notes-file RELEASE_NOTES.md
         env: { GH_TOKEN: '${{ github.token }}' }
