@@ -46,12 +46,12 @@ Nhạc có sẵn trong ứng dụng, viết riêng bằng mã lệnh, không l�
 
 | Máy của bạn | Tệp | Cách mở |
 |---|---|---|
-| Windows 10 hoặc 11 | `…-windows-x64.zip` | giải nén, bấm đúp `Memory Film Studio.exe` |
-| Windows chip ARM (Snapdragon) | `…-windows-arm64.zip` | như trên |
-| Mac chip Apple (M1 trở lên) | `…-macos-apple.dmg` | mở tệp, kéo ứng dụng vào Applications |
-| Mac chip Intel | `…-macos-intel.dmg` | như trên |
-| Linux, đa số máy | `…-linux-x64.AppImage` hoặc `.tar.gz` | cho phép chạy, rồi bấm đúp |
-| Linux chip ARM | `…-linux-arm64.AppImage` hoặc `.tar.gz` | như trên |
+| Windows 10 hoặc 11 | [`windows-x64.zip`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-windows-x64.zip) | giải nén, bấm đúp `Memory Film Studio.exe` |
+| Windows chip ARM (Snapdragon) | [`windows-arm64.zip`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-windows-arm64.zip) | như trên |
+| Mac chip Apple (M1 trở lên) | [`macos-apple.dmg`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-macos-apple.dmg) | mở tệp, kéo ứng dụng vào Applications |
+| Mac chip Intel | [`macos-intel.dmg`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-macos-intel.dmg) | như trên |
+| Linux, đa số máy | [`linux-x64.AppImage`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-linux-x64.AppImage) hoặc [`linux-x64.tar.gz`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-linux-x64.tar.gz) | cho phép chạy, rồi bấm đúp |
+| Linux chip ARM | [`linux-arm64.AppImage`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-linux-arm64.AppImage) hoặc [`linux-arm64.tar.gz`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-linux-arm64.tar.gz) | như trên |
 
 Cần macOS 12 trở lên, hoặc Linux có glibc 2.35 trở lên (Ubuntu 22.04, Fedora 36, Debian 12). Chưa có bản cho điện thoại và máy tính bảng.
 

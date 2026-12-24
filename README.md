@@ -46,12 +46,12 @@ They come with the app and were made for it with code. No samples, no downloads.
 
 | Your computer | File | Start it |
 |---|---|---|
-| Windows 10 or 11 | `…-windows-x64.zip` | unpack, double-click `Memory Film Studio.exe` |
-| Windows on ARM (Snapdragon) | `…-windows-arm64.zip` | the same |
-| Mac with Apple chip (M1 or newer) | `…-macos-apple.dmg` | open, drag the app to Applications |
-| Mac with Intel chip | `…-macos-intel.dmg` | the same |
-| Linux, most PCs | `…-linux-x64.AppImage` or `.tar.gz` | allow it to run, then double-click |
-| Linux on ARM | `…-linux-arm64.AppImage` or `.tar.gz` | the same |
+| Windows 10 or 11 | [`windows-x64.zip`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-windows-x64.zip) | unpack, double-click `Memory Film Studio.exe` |
+| Windows on ARM (Snapdragon) | [`windows-arm64.zip`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-windows-arm64.zip) | the same |
+| Mac with Apple chip (M1 or newer) | [`macos-apple.dmg`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-macos-apple.dmg) | open, drag the app to Applications |
+| Mac with Intel chip | [`macos-intel.dmg`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-macos-intel.dmg) | the same |
+| Linux, most PCs | [`linux-x64.AppImage`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-linux-x64.AppImage) or [`linux-x64.tar.gz`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-linux-x64.tar.gz) | allow it to run, then double-click |
+| Linux on ARM | [`linux-arm64.AppImage`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-linux-arm64.AppImage) or [`linux-arm64.tar.gz`](https://github.com/PureEye108/memory-film-studio/releases/download/v2.1.0/MemoryFilmStudio-2.1.0-linux-arm64.tar.gz) | the same |
 
 macOS 12 or newer. Linux with glibc 2.35 or newer (Ubuntu 22.04, Fedora 36, Debian 12 and later). There is no version for phones and tablets.
 
