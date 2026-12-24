@@ -18,8 +18,10 @@ cat log.txt; grep -q " 0 not readable" log.txt; grep -q Rome log.txt
 "$ff" -hide_banner -i film.mp4 2> info.txt || true; grep -E "Duration|Video:|Audio:" info.txt; grep -q "1280x720" info.txt; grep -q "Audio:" info.txt
 "$ff" -v error -y -i film.mp4 -vf "fps=1/4,scale=320:-1,tile=6x5" -frames:v 1 "$root/shots/$name-film.jpg"
 "$ff" -hide_banner -filters 2>/dev/null | grep -c vidstab || echo "note: no clip steadying in this FFmpeg"
-# the window
-run=("$app"); if [[ $name == linux-* ]]; then run=(xvfb-run -a -s "-screen 0 1400x860x24" bash -c '"$0" & p=$!; sleep 14; import -window root "'"$root/shots/$name-window.png"'"; kill -0 $p; r=$?; kill $p; exit $r' "$app"); "${run[@]}"; echo "window ok"; exit 0; fi
+# the window: the app writes "window ready" after it has really drawn five pictures
+export JOURNEY_MAP_TEST=1; lg="$root/t/data/log.txt"; rm -f "$lg"
+ready() { cat "$lg" 2>/dev/null || true; grep -q "window ready" "$lg" || { echo "THE WINDOW DID NOT OPEN"; exit 1; }; echo "window ok"; }
+run=("$app"); if [[ $name == linux-* ]]; then run=(xvfb-run -a -s "-screen 0 1400x860x24" bash -c '"$0" & p=$!; sleep 14; import -window root "'"$root/shots/$name-window.png"'"; kill -0 $p; r=$?; kill $p; exit $r' "$app"); "${run[@]}"; ready; exit 0; fi
 "${run[@]}" & p=$!; sleep 18
 if [[ $name == macos-* ]]; then screencapture -x "$root/shots/$name-window.png" || true; kill -0 $p; kill $p; else powershell -NoProfile -Command "Add-Type -A System.Windows.Forms,System.Drawing; \$b=[Windows.Forms.Screen]::PrimaryScreen.Bounds; \$i=New-Object Drawing.Bitmap \$b.Width,\$b.Height; \$g=[Drawing.Graphics]::FromImage(\$i); \$g.CopyFromScreen(0,0,0,0,\$i.Size); \$i.Save('$(cygpath -w "$root/shots/$name-window.png")')" || true; tasklist | grep -i "Journey Map" ; taskkill //F //IM "Journey Map Video.exe" || true; fi
-cat "$root/t/data/log.txt" 2>/dev/null || true; echo "window ok"
+ready

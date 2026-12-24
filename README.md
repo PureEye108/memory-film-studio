@@ -52,6 +52,7 @@ More in [GUIDE.txt](GUIDE.txt).
 
 - The app is new. Each version is built and tried automatically on all six systems, but it has been used on few real computers. Please [report problems](https://github.com/PureEye108/journey-map-video/issues) and add `log.txt` (*Project → Show the app's data folder*). Remove file names you don't want to show.
 - Change the language at the top right.
+- Steadying of shaky clips works on Windows and Linux, not yet on Mac.
 - The first reading of a big folder is slow. After that it is remembered.
 - Pictures are drawn by the processor, so a fast PC makes the video sooner. The video encoder of a NVIDIA, Intel, AMD or Apple chip is used when it is available.
 - The app goes online only when you press a map pack download.

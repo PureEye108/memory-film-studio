@@ -19,7 +19,7 @@ pub fn beats_for(p: &Project) -> (Beats, f64) { let pace = PACE[p.pace.min(2)].1
 pub struct Out { pub len: f64, pub frames: usize, pub secs: f64, pub enc: String }
 pub fn make(p: &Project, w: &World, out: &Path, height: usize, pr: &Progress) -> Result<Out, String> {
     let t0 = std::time::Instant::now(); let wide = height * 16 / 9; if tool("ffmpeg").arg("-version").output().is_err() { return Err(tr("ffmpeg is missing. Keep the 'tools' folder beside the app.").into()); }
-    if p.music.is_some() { pr.say(tr("Listening for the beat…")); } let (b, lead) = beats_for(p); let st = |i: usize, f: f64, l: f64| if p.steady && height >= 720 && !pr.stop.load(Relaxed) { pr.say(tr("Steadying the clips…")); steady(&p.items[i].path, f, l) } else { None };
+    if p.music.is_some() { pr.say(tr("Listening for the beat…")); } let (b, lead) = beats_for(p); let st = |i: usize, f: f64, l: f64| if p.steady && cfg!(not(target_os = "macos")) && height >= 720 && !pr.stop.load(Relaxed) { pr.say(tr("Steadying the clips…")); steady(&p.items[i].path, f, l) } else { None };
     let sc = build(p, w, &b, if height >= 720 { height as f64 / 1080. } else { 0.4 }, pr, &st)?; let wav = data_dir("cache").join(format!("sound-{}.wav", std::process::id()));
     if let Some(m) = &p.music { if !m.exists() { return Err(trf("The music file is not there any more: {0}", &[format!("{}", m.display())])); } }
     let snd = music::mix(p.music.as_deref().map(|m| (m, p.music_from as f64 + lead)), &sc, p.clip_sound, &wav, pr)?; let gain = if snd { music::loudness(&wav).filter(|l| *l > -60.).map_or(0., |l| (-16. - l).clamp(-20., 24.)) } else { 0. };
