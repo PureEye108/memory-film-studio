@@ -7,8 +7,8 @@ ver=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1); bin=target/$tar
 get() { curl -fL --retry 4 --retry-delay 3 -sS -o "$2" "$1"; }
 btbn=https://github.com/BtbN/FFmpeg-Builds/releases/download/latest
 case $name in
-  windows-x64)   get $btbn/ffmpeg-master-latest-win64-gpl.zip work/f.zip;    (cd work && unzip -q f.zip); ff=$(ls work/*/bin/ffmpeg.exe) ;;
-  windows-arm64) get $btbn/ffmpeg-master-latest-winarm64-gpl.zip work/f.zip; (cd work && unzip -q f.zip); ff=$(ls work/*/bin/ffmpeg.exe) ;;
+  windows-x64)   get $btbn/ffmpeg-master-latest-win64-gpl.zip work/f.zip;    (cd work && 7z x -y f.zip > /dev/null); ff=$(ls work/*/bin/ffmpeg.exe) ;;
+  windows-arm64) get $btbn/ffmpeg-master-latest-winarm64-gpl.zip work/f.zip; (cd work && 7z x -y f.zip > /dev/null); ff=$(ls work/*/bin/ffmpeg.exe) ;;
   linux-x64)     get $btbn/ffmpeg-master-latest-linux64-gpl.tar.xz work/f.txz;    tar xJf work/f.txz -C work; ff=$(ls work/*/bin/ffmpeg) ;;
   linux-arm64)   get $btbn/ffmpeg-master-latest-linuxarm64-gpl.tar.xz work/f.txz; tar xJf work/f.txz -C work; ff=$(ls work/*/bin/ffmpeg) ;;
   macos-apple)   get https://ffmpeg.martin-riedl.de/redirect/latest/macos/arm64/release/ffmpeg.zip work/f.zip; (cd work && unzip -q f.zip); ff=work/ffmpeg ;;
