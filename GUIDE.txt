@@ -1,0 +1,52 @@
+JOURNEY MAP VIDEO
+=================
+Turns your photos and videos into a calm journey film on a wooden table:
+a map of your places, photos laid down one by one, travel by van or plane.
+It works offline and without AI. Your files are only read, never changed.
+
+START
+  Double-click  Journey Map Video.exe
+  Windows may show a blue "protected your PC" box the first time, because the
+  app is not signed: More info > Run anyway.
+
+THE FIVE STEPS
+  1 Photos          Drop folders or files. Photos, iPhone HEIC, camera RAW and videos.
+  2 Sort            The app makes events by date and place, listed month by month.
+                    Fix anything by hand:
+                      click a picture           in the video / not in the video
+                      Ctrl+click, Shift+click   mark pictures, then move them to another
+                                                event, make a new event, change the date
+                      double-click              see it large; click a face to centre the cut
+                      right-click an event      join, move up, move down
+                      Place                     type any town
+                    "(guess)" beside a place means: please check it.
+                    Undo and Redo are at the top.
+  3 Map             Automatic, a region (Vietnam, Europe, Asia, whole world ...), any
+                    country, or move and zoom by hand.
+                    Map packs: borders of provinces are included already. Village names
+                    for one country at a time can be downloaded here.
+  4 Text and music  Opening letter, title, closing cards, music, speed, style.
+  5 Make video      Look at the preview, then "Make the video".
+
+HOW IT FINDS DATE AND PLACE
+  Date    camera information, then the file or folder name (2026-08-05, IMG_20260805),
+          then the file's own date, which is marked as not certain.
+  Place   GPS in the photo or video, then a town name in the folder name ("Da Lat trip"),
+          then a photo with GPS taken within 4 hours.
+  Photos sent through WhatsApp, Zalo or Facebook lose date and GPS. Put them in a folder
+  named like "2026-08-05 Hoi An" and the app reads both from the name.
+
+FILES
+  tools\ffmpeg.exe    reads and writes video. Keep it beside the app.
+  data\projects       "last session" is saved by itself every few seconds
+  data\packs          map packs
+  data\cache          small pictures; you may delete this folder when the app is closed
+  data\log.txt        details if something goes wrong
+  Source code: github.com/PureEye108/journey-map-video
+
+WITHOUT THE WINDOW
+  "Journey Map Video.exe" --auto "D:\Photos\2026" --area Vietnam --music song.mp3 --out film.mp4
+
+THANKS TO
+  Natural Earth (map, public domain), world-atlas, GeoNames (place names, CC BY 4.0),
+  FFmpeg (GPL), Be Vietnam Pro, Dancing Script and Playfair Display (OFL fonts), egui.

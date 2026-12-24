@@ -1,0 +1,5 @@
+target/
+data/
+tools/
+*.journey
+*.mp4

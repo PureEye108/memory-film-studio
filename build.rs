@@ -1,0 +1,1 @@
+fn main() { if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") { let mut r = winresource::WindowsResource::new(); r.set("ProductName", "Journey Map Video").set("FileDescription", "Journey Map Video"); if std::path::Path::new("assets/icon.ico").exists() { r.set_icon("assets/icon.ico"); } let _ = r.compile(); } println!("cargo:rerun-if-changed=assets"); }
