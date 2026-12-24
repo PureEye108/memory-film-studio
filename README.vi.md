@@ -69,7 +69,7 @@ Chọn **Tiếng Việt** ở góc trên bên phải.
 3. **Phong cách**: chọn một trong mười kiểu phim.
 4. **Bản đồ**: chỉ dùng cho kiểu bản đồ hành trình. Việt Nam (có Hoàng Sa, Trường Sa), châu Âu, bất kỳ nước nào.
 5. **Lời và nhạc**: lời mở đầu, tên phim, lời kết, bài nhạc, tốc độ.
-6. **Làm video**: xem thử, rồi tạo video MP4 Full HD.
+6. **Làm video**: xem thử, rồi tạo video MP4 cỡ 720p, Full HD, 4K hoặc 8K.
 
 ![Chọn kiểu phim trong ứng dụng](docs/img/vi-3.jpg)
 
@@ -78,7 +78,7 @@ Chọn **Tiếng Việt** ở góc trên bên phải.
 ## Nên biết
 
 - Ứng dụng còn mới. Mỗi bản được dựng và chạy thử tự động trên cả sáu hệ máy, nhưng chưa có nhiều người dùng thật. Nếu gặp lỗi, [hãy báo cho mình](https://github.com/PureEye108/memory-film-studio/issues) kèm tệp `log.txt` (*Dự án → Mở thư mục dữ liệu của ứng dụng*). Xóa những tên tệp bạn không muốn cho người khác thấy.
-- Hình được vẽ bằng bộ xử lý, nên máy càng nhanh thì làm video càng nhanh.
+- Hình được vẽ bằng bộ xử lý, nên máy càng nhanh thì làm video càng nhanh. 4K lâu hơn Full HD khoảng 4 lần, 8K khoảng 16 lần. 8K cần máy có 16 GB bộ nhớ và nhiều trình phát không xem được. Ảnh, chữ và bản đồ nét hơn; phông nền vẽ tay vẫn mềm như cũ.
 - Chống rung cho video chạy được trên Windows và Linux, chưa có trên Mac.
 - Ứng dụng chỉ lên mạng khi bạn bấm tải gói bản đồ.
 - Trước bản 2, ứng dụng tên là *Journey Map Video*. Dự án cũ vẫn mở được.

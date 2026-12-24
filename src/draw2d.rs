@@ -30,7 +30,13 @@ impl Noise {
     pub fn new(h: usize, w: usize, sy: f32, sx: f32, seed: u64) -> Noise { let (gw, gh) = ((w as f32 / sx) as usize + 4, (h as f32 / sy) as usize + 4); let mut r = Rng(seed.wrapping_mul(0x9E3779B97F4A7C15) | 1); for _ in 0..8 { r.f(); } Noise { g: (0..gw * gh).map(|_| (r.f() + r.f() + r.f() + r.f() - 2.) * 2.4).collect(), w: gw, h: gh, sx, sy } }
     pub fn at(&self, x: f32, y: f32) -> f32 { let (u, v) = (x / self.sx, y / self.sy); let (i, j) = (u as usize, v as usize); let s = |t: f32| t * t * (3. - 2. * t); let (a, b) = (s(u - i as f32), s(v - j as f32)); let g = |i: usize, j: usize| self.g[j.min(self.h - 1) * self.w + i.min(self.w - 1)]; (g(i, j) * (1. - a) + g(i + 1, j) * a) * (1. - b) + (g(i, j + 1) * (1. - a) + g(i + 1, j + 1) * a) * b }
 }
-pub fn paper(w: usize, h: usize, col: [u8; 3], seed: u64) -> Img { let (a, b) = (Noise::new(h, w, 24., 24., seed), Noise::new(h, w, 2., 2., seed + 1)); let mut o = Img::new(w, h, [0, 0, 0, 255]); o.p.par_chunks_mut(w).enumerate().for_each(|(y, r)| for (x, p) in r.iter_mut().enumerate() { let n = a.at(x as f32, y as f32) * 2.4 + b.at(x as f32, y as f32) * 1.4; for c in 0..3 { p[c] = (col[c] as f32 + n).clamp(0., 255.) as u8; } }); o }
+pub fn paper(w: usize, h: usize, col: [u8; 3], seed: u64) -> Img { paper_fine(w, h, col, seed, 1) }
+/// paper with more pixels (k times) but the same grain
+pub fn paper_fine(w: usize, h: usize, col: [u8; 3], seed: u64, k: usize) -> Img { let (a, b) = (Noise::new(h, w, 24., 24., seed), Noise::new(h, w, 2., 2., seed + 1)); let mut o = Img::new(w * k, h * k, [0, 0, 0, 255]); let q = 1. / k as f32; o.p.par_chunks_mut(w * k).enumerate().for_each(|(y, r)| for (x, p) in r.iter_mut().enumerate() { let (x, y) = (x as f32 * q, y as f32 * q); let n = a.at(x, y) * 2.4 + b.at(x, y) * 1.4; for c in 0..3 { p[c] = (col[c] as f32 + n).clamp(0., 255.) as u8; } }); o }
+thread_local! { static FINE: std::cell::Cell<usize> = const { std::cell::Cell::new(1) }; }
+/// how many times finer the cards with words are drawn: 1 up to Full HD, 2 for 4K, 3 for 8K
+pub fn fine() -> usize { FINE.with(|f| f.get()) }
+pub fn set_fine(k: usize) { FINE.with(|f| f.set(k)) }
 pub fn frame(im: &mut Img, m: i32, t: i32, c: [u8; 3]) { let (w, h) = (im.w as i32, im.h as i32); for y in m..h - m { for x in m..w - m { if x < m + t || y < m + t || x >= w - m - t || y >= h - m - t { put(im, x, y, c, 1.); } } } }
 /// even-odd fill of many rings into a coverage mask
 pub fn fill(rings: &[Vec<[f32; 2]>], w: usize, h: usize) -> Vec<u8> {

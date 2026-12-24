@@ -93,7 +93,18 @@ Press **Play** to see the preview, or jump to an event. The preview is silent an
 
 **Quick preview with music** makes a small, fast version that opens in your video player.
 
-**Make the video** makes the real one, Full HD. It takes a while: often longer than the film itself, and longer still on an older computer. You can go on working. **Stop** ends it.
+Choose the **size** first:
+
+| Size | Good for | Time |
+|---|---|---|
+| 720p | a quick look, slow computers | about half of Full HD |
+| **Full HD** | phones, TVs, YouTube: right for most films | |
+| 4K | big TVs, YouTube on a big screen | about 4 times Full HD |
+| 8K | very large screens. Needs a PC with 16 GB of memory, and many players can't show it. Try a short film first | about 16 times Full HD, often many hours |
+
+Photos, words and the map get sharper in 4K and 8K. Painted backgrounds stay soft. A photo or clip can't show more than the camera recorded.
+
+**Make the video** makes the real one. It takes a while: often longer than the film itself, and longer still on an older computer. You can go on working. **Stop** ends it.
 
 **Also a small copy** makes a second, light file for WhatsApp or Zalo.
 

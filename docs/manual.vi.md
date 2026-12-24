@@ -94,7 +94,18 @@ Bấm nút phát để xem thử, hoặc nhảy đến một sự kiện. Bản 
 
 **Xem nhanh có nhạc** tạo một bản nhỏ, nhanh, mở bằng trình xem video của máy.
 
-**Làm video** tạo bản thật, Full HD. Việc này mất thời gian: thường lâu hơn độ dài của phim, máy cũ thì lâu hơn nữa. Bạn cứ làm việc khác trong lúc chờ. Muốn ngừng thì bấm **Dừng**.
+Chọn **kích cỡ** trước:
+
+| Cỡ | Dùng khi | Thời gian |
+|---|---|---|
+| 720p | xem nhanh, máy yếu | khoảng một nửa Full HD |
+| **Full HD** | điện thoại, TV, YouTube: hợp với hầu hết phim | |
+| 4K | TV lớn, YouTube trên màn hình lớn | khoảng 4 lần Full HD |
+| 8K | màn hình rất lớn. Cần máy có 16 GB bộ nhớ, và nhiều trình phát không xem được. Hãy thử một phim ngắn trước | khoảng 16 lần Full HD, thường mất nhiều giờ |
+
+Ở cỡ 4K và 8K, ảnh, chữ và bản đồ nét hơn. Phông nền vẽ tay vẫn mềm như cũ. Ảnh hay video không thể nét hơn lúc máy ảnh đã ghi.
+
+**Làm video** tạo bản thật. Việc này mất thời gian: thường lâu hơn độ dài của phim, máy cũ thì lâu hơn nữa. Bạn cứ làm việc khác trong lúc chờ. Muốn ngừng thì bấm **Dừng**.
 
 **Thêm bản nhỏ** tạo thêm một tệp nhẹ để gửi Zalo hoặc WhatsApp.
 

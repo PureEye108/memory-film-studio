@@ -75,9 +75,9 @@ fn head_rows(e: &Event, t: &Theme) -> Vec<Row> {
 fn title_rows(p: &Project, t: &Theme) -> Vec<Row> { let mut r = vec![]; if !p.over.is_empty() { r.push((F::BeB, 46f32, t.chip, p.over.clone(), 84f32)); } let (z, l) = big_lines(t.f, &p.title, 200., 150.); for q in l { r.push((t.f, z, t.big, q, z * 1.14)); } if !p.year.is_empty() { r.push((F::Play, 140., t.ink, p.year.clone(), 176.)); } if !p.under.is_empty() { r.push((F::PlayI, 64., t.chip, p.under.clone(), 104.)); } r }
 fn note_rows(s: &str, t: &Theme) -> Vec<Row> { let mut r = vec![]; let f = if t.f == F::BeB { F::Dance } else { t.f }; for (i, l) in s.lines().filter(|l| !l.trim().is_empty()).enumerate() { let z = if i == 0 { 126. } else { 100. }; for q in wrap(f, z, l, 1210.) { r.push((f, z, if i == 0 { t.big } else { t.ink }, q, z * 1.22)); } } r }
 fn board(rows: Vec<Row>, t: &Theme, min: usize, seed: &str) -> Img {
-    let tot: f32 = rows.iter().map(|r| r.4).sum(); let pad = if t.paper.is_some() { 210. } else { 90. }; let (w, h) = (1400usize, ((tot + pad) as usize).max(min)); let mut o = match t.paper { Some(c) if c[0] < 80 => Img::new(w, h, [c[0], c[1], c[2], 255]), Some(c) => paper(w, h, c, hash(seed)), None => Img::new(w, h, [0; 4]) };
-    if let Some(e) = t.edge { if t.f == F::BeB { frame(&mut o, 0, 30, e); } else { frame(&mut o, 28, 4, e); frame(&mut o, 42, 1, e); } }
-    let mut y = h as f32 / 2. - tot / 2.; for (f, z, c, s, st) in rows { let z = fit(f, z, &s, w as f32 - 170.); text(&mut o, f, z, w as f32 / 2., y + st / 2., 0.5, c, 1., &s); y += st; } o
+    let tot: f32 = rows.iter().map(|r| r.4).sum(); let pad = if t.paper.is_some() { 210. } else { 90. }; let (w, h) = (1400usize, ((tot + pad) as usize).max(min)); let k = fine(); let mut o = match t.paper { Some(c) if c[0] < 80 => Img::new(w * k, h * k, [c[0], c[1], c[2], 255]), Some(c) => paper_fine(w, h, c, hash(seed), k), None => Img::new(w * k, h * k, [0; 4]) }; let ki = k as i32; let kf = k as f32;
+    if let Some(e) = t.edge { if t.f == F::BeB { frame(&mut o, 0, 30 * ki, e); } else { frame(&mut o, 28 * ki, 4 * ki, e); frame(&mut o, 42 * ki, ki, e); } }
+    let mut y = h as f32 / 2. - tot / 2.; for (f, z, c, s, st) in rows { let z = fit(f, z, &s, w as f32 - 170.); text(&mut o, f, z * kf, w as f32 / 2. * kf, (y + st / 2.) * kf, 0.5, c, 1., &s); y += st; } o
 }
 
 #[derive(Clone, Copy, PartialEq, Debug)] enum What { Letter, Title, Head, Photo, Clip, End }
@@ -91,7 +91,7 @@ struct Shot { what: What, ev: usize, item: Option<usize>, words: Option<Img>, dr
 fn word_shot(what: What, ev: usize, im: Img, w: f64, hold: f64, gap: f64) -> Shot { let a = im.h as f64 / im.w as f64; Shot { what, ev, item: None, words: Some(im), dress: Dress::Bare, asp: a, w, h: w * a, hold, gap, b: 0., x: 0., y: 0., r: 0., z: 0., t1: 1e9, a: [0.; 4], clip_at: 0. } }
 
 pub fn build(p: &Project, st: usize, ev: &[&Event], beats: &Beats, quality: f64, pr: &media::Progress, steady: &(dyn Fn(usize, f64, f64) -> Option<std::path::PathBuf> + Sync)) -> Result<Scene, String> {
-    let live = quality < 0.6; let th = theme(st); pr.say(tr("Setting the scene…")); let sec = |s: f64| s / beats.step.max(0.2); let at = |b: f64| beats.at(b);
+    let live = quality < 0.6; let fine = fine(); let th = theme(st); pr.say(tr("Setting the scene…")); let sec = |s: f64| s / beats.step.max(0.2); let at = |b: f64| beats.at(b);
     // 1. the story as a list of shots
     let mut v: Vec<Shot> = vec![]; let min = match st { TRAIN => 560, SLIDES => 933, GALLERY | STARS | SKETCH => 200, _ => 620 };
     let (gp, ge) = match st { SLIDES => (0.35, 0.35), TRAIN => (2.3, 2.6), BOOK => (1.35, 3.6), TREE => (1.4, 2.6), STARS => (1.6, 2.2), _ => (1.35, 2.0) }; // pauses for moving: photo to photo, event to event
@@ -211,7 +211,7 @@ pub fn build(p: &Project, st: usize, ev: &[&Event], beats: &Beats, quality: f64,
         if let Some(im) = s.words { return Ok(Card { x: s.x, y: s.y, w: s.w, h: s.h, r: s.r, z: s.z, t0, face: Face::Ready(Arc::new(Tex::new(im))), clip: None }); }
         let id = s.item.unwrap(); let it = &p.items[id]; let is = s.what == What::Clip; let im = media::open_image(&it.path, if is { 900 } else { 620 }, s.clip_at as f32).unwrap_or_else(|| { log(&trf("Can't open {0}", &[it.path.display().to_string()])); RgbaImage::from_pixel(60, 40, image::Rgba([196, 188, 176, 255])) });
         let focus = if is { None } else { it.focus }; let (im, rc) = dressed(s.dress, &crop(&im, s.asp, focus), 440, s.asp, ""); let small = Arc::new(Tex::new(im)); pr.done.fetch_add(1, Relaxed);
-        let clip = is.then(|| { let (t0, t1) = (at(s.b) - 0.9, at(s.b + s.hold) + if st == SLIDES { 0.05 } else { 1.0 }); let dive = s.asp < 0.7; let pw = if live { 640 } else if dive { 1920 } else { 1080 }; let ph = (pw as f64 * s.asp) as usize / 2 * 2; let (path, from) = match steady(id, s.clip_at, t1 - t0 + 0.6) { Some(q) => (q, 0.), None => (it.path.clone(), s.clip_at) }; ClipOn { sound: (it.path.clone(), s.clip_at), path, from, t0, t1, rect: rc, pw, ph, dive, item: id, reader: Mutex::new(None) } });
+        let clip = is.then(|| { let (t0, t1) = (at(s.b) - 0.9, at(s.b + s.hold) + if st == SLIDES { 0.05 } else { 1.0 }); let dive = s.asp < 0.7; let pw = clip_px(live, dive, fine, it.w); let ph = (pw as f64 * s.asp) as usize / 2 * 2; let (path, from) = match steady(id, s.clip_at, t1 - t0 + 0.6) { Some(q) => (q, 0.), None => (it.path.clone(), s.clip_at) }; ClipOn { sound: (it.path.clone(), s.clip_at), path, from, t0, t1, rect: rc, pw, ph, dive, item: id, reader: Mutex::new(None) } });
         Ok(Card { x: s.x, y: s.y, w: s.w, h: s.w * small.aspect(), r: s.r, z: s.z, t0, face: Face::Photo { path: it.path.clone(), focus, asp: s.asp, cap: String::new(), dress: s.dress, small, full: Mutex::new((None, 0)) }, clip })
     }).collect();
     let mut cards = vec![]; for c in made { cards.push(c?); }
@@ -228,7 +228,7 @@ pub fn build(p: &Project, st: usize, ev: &[&Event], beats: &Beats, quality: f64,
         _ => {}
     }
     if pr.stop.load(Relaxed) { return Err("Stopped".into()); } let mut r = Rng(99991); for _ in 0..9 { r.f(); } let dust = (0..90).map(|_| [r.f(), r.f(), r.r(0.4, 1.), r.r(0., 6.28), r.r(1.2, 3.2)]).collect(); let blank = Arc::new(Tex::new(Img::new(8, 8, [0; 4])));
-    Ok(Scene { map: blank.clone(), wood: wood.unwrap_or(blank.clone()), proj: Proj::new([0., 0., 10., 10.]), cards, props: vec![], pops: vec![], legs: vec![], threads: vec![], van: Pop { t: blank.clone(), s: blank.clone(), x: 0., y: 0., w: 1., t0: 1e9 }, plane: Prop { t: blank.clone(), s: blank.clone(), x: 0., y: 0., w: 1., r: 0., z: 1. }, path, gobo: Gobo::new(3), dives: dives.clone(), dust, len, info, tick: AtomicU64::new(0), live, clicks,
+    Ok(Scene { map: blank.clone(), wood: wood.unwrap_or(blank.clone()), proj: Proj::new([0., 0., 10., 10.]), cards, props: vec![], pops: vec![], legs: vec![], threads: vec![], van: Pop { t: blank.clone(), s: blank.clone(), x: 0., y: 0., w: 1., t0: 1e9 }, plane: Prop { t: blank.clone(), s: blank.clone(), x: 0., y: 0., w: 1., r: 0., z: 1. }, path, gobo: Gobo::new(3), dives: dives.clone(), dust, len, info, tick: AtomicU64::new(0), fine, live, clicks,
         stage: Some(Stage { st, meta, art, bits, spreads, high, rows, masks, drawn: Mutex::new(HashMap::new()), dives, xmas: p.decor == "christmas", last }) })
 }
 
@@ -253,8 +253,8 @@ fn mask(k: usize) -> Img {
 fn tip(k: f64) -> [f64; 2] { let c = (k * 9.).clamp(0., 8.99); let b = c.floor(); let f = c - b; let u = if b as i32 % 2 == 0 { f } else { 1. - f }; [u, ((b + 0.5) / 9. * 1.35 - 0.35 * u).clamp(0.02, 0.98)] }
 fn lum(p: [u8; 4]) -> f32 { 0.30 * p[0] as f32 + 0.59 * p[1] as f32 + 0.11 * p[2] as f32 }
 /// a pencil drawing and a water-colour of the same photo
-fn drawn(path: &std::path::Path, focus: Option<[f32; 2]>, asp: f64, d: Dress, live: bool) -> Option<[Arc<Tex>; 2]> {
-    let i = crop(&media::open_image(path, 1200, 0.)?, asp, focus); let pw = if live { 480usize } else { 960 }; let ph = (pw as f64 * asp).round() as usize; let i = image::imageops::resize(&i, pw as u32, ph as u32, image::imageops::FilterType::Triangle); let m = (margin(d)[0] * pw as f64).round() as usize; let (w, h) = (pw + 2 * m, ph + 2 * m); let s = pw as f32 / 960.;
+fn drawn(path: &std::path::Path, focus: Option<[f32; 2]>, asp: f64, d: Dress, pw: usize) -> Option<[Arc<Tex>; 2]> {
+    let i = crop(&media::open_image(path, (pw as u32 * 5 / 4).max(1200), 0.)?, asp, focus); let ph = (pw as f64 * asp).round() as usize; let i = image::imageops::resize(&i, pw as u32, ph as u32, image::imageops::FilterType::Triangle); let m = (margin(d)[0] * pw as f64).round() as usize; let (w, h) = (pw + 2 * m, ph + 2 * m); let s = pw as f32 / 960.;
     let g: Vec<f32> = i.pixels().map(|p| lum(p.0) / 255.).collect(); let bl = box3(&g, pw, ph, (5. * s).max(1.5) as usize); let wide = box3(&g, pw, ph, (3. * s).max(1.) as usize); let gr = Noise::new(h, w, 2., 2., 4); let mut a = Img::new(w, h, [0; 4]);
     for y in 0..ph { for x in 0..pw { let k = y * pw + x; let line = ((1. - (g[k] + 0.03) / (bl[k] + 0.03)) * 4.4).clamp(0., 1.); let dark = 1. - wide[k]; let sp = 7. * s; let h1 = ((x as f32 + y as f32 * 0.8) / sp).fract(); let h2 = ((x as f32 - y as f32 * 0.9 + 9e4) / sp).fract(); let mut t = 0.; if dark > 0.38 { t += (dark - 0.38) * 1.1 * (1. - (h1 - 0.5).abs() * 2.4).max(0.); } if dark > 0.66 { t += (dark - 0.66) * 1.5 * (1. - (h2 - 0.5).abs() * 2.4).max(0.); }
         let v = ((line + t * 0.8) * (0.86 + 0.16 * gr.at(x as f32, y as f32))).clamp(0., 0.93); a.p[(y + m) * w + x + m] = [(58. * v) as u8, (57. * v) as u8, (66. * v) as u8, (255. * v) as u8]; } }
@@ -383,7 +383,7 @@ impl Stage {
                 Face::Ready(tx) => if u > 1.7 { g.quad(q.p, q.u, q.v, tx, 1., 1.); } else { let k = (u / 1.6) as f32; g.reveal(&q, tx, &self.masks[2], k, 0.10, 1.); if k < 0.97 { pen = Some(add(q.p, add(mul(q.u, k as f64 * 0.94), mul(q.v, 0.5 + 0.18 * (u * 13.).sin())))); } },
                 Face::Photo { path, focus, asp, dress, small, .. } => {
                     let real = ss(u - 2.5) as f32;
-                    if real < 1. { used.push(i); let d = self.drawn.lock().unwrap().entry(i).or_insert_with(|| Arc::new(drawn(path, *focus, *asp, *dress, sc.live).unwrap_or_else(|| [small.clone(), small.clone()]))).clone(); let kp = (u / 1.55).min(1.) as f32; let kc = ss((u - 1.25) / 1.25) as f32; if kc > 0. { g.reveal(&q, &d[1], &self.masks[1], kc, 0.16, 1.); } g.reveal(&q, &d[0], &self.masks[0], kp, 0.05, 1. - 0.45 * kc); if kp < 1. { let e = tip(kp as f64); pen = Some(add(q.p, add(mul(q.u, e[0]), mul(q.v, e[1])))); } }
+                    if real < 1. { used.push(i); let d = self.drawn.lock().unwrap().entry(i).or_insert_with(|| Arc::new(drawn(path, *focus, *asp, *dress, if sc.live { 480 } else { 960 * sc.fine.min(2) }).unwrap_or_else(|| [small.clone(), small.clone()]))).clone(); let kp = (u / 1.55).min(1.) as f32; let kc = ss((u - 1.25) / 1.25) as f32; if kc > 0. { g.reveal(&q, &d[1], &self.masks[1], kc, 0.16, 1.); } g.reveal(&q, &d[0], &self.masks[0], kp, 0.05, 1. - 0.45 * kc); if kp < 1. { let e = tip(kp as f64); pen = Some(add(q.p, add(mul(q.u, e[0]), mul(q.v, e[1])))); } }
                     if real > 0. { g.shadow(c.x + 0.05, c.y + 0.06, 0., c.w, c.h, c.r, 0.07, 0.34 * real); self.card(g, sc, c, &Pose { op: real, ..q }, t, tick); let (a, v) = rot(c.r); for b in self.bits.iter().filter(|b| b.t == self.meta[i].at) { let sx = if b.z == 0. { -1. } else { 1. }; let p = add([c.x, c.y, 0.], add(mul(a, sx * c.w * 0.5), mul(v, -c.h * 0.5))); g.at(p[0], p[1], 0., 0.92, c.r + 42. * sx + b.r, &self.art[["tape0.png", "tape1.png", "tape2.png"][b.k]], ss((u - 3.1 - 0.2 * b.z) / 0.35) as f32, 1.); } }
                 }
             }

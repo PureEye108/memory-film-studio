@@ -67,7 +67,7 @@ macOS 12 or newer. Linux with glibc 2.35 or newer (Ubuntu 22.04, Fedora 36, Debi
 3. **Style**: pick one of the ten film styles.
 4. **Map**: only for the journey map. Any region, any country, or move it yourself.
 5. **Text and music**: opening letter, title, closing cards, a song, the speed.
-6. **Make video**: look at the preview, then make a Full HD MP4.
+6. **Make video**: look at the preview, then make an MP4 in 720p, Full HD, 4K or 8K.
 
 ![Choosing a film style in the app](docs/img/en-3.jpg)
 
@@ -76,7 +76,7 @@ The **[manual with pictures](docs/manual.md)** shows every step, the tricks and 
 ## Good to know
 
 - The app is new. Each version is built and tried automatically on all six systems, but it has been used on few real computers. Please [report problems](https://github.com/PureEye108/memory-film-studio/issues) and add `log.txt` (*Project → Show the app's data folder*). Remove file names you don't want to show.
-- Pictures are drawn by the processor, so a fast PC makes the video sooner.
+- Pictures are drawn by the processor, so a fast PC makes the video sooner. 4K takes about 4 times as long as Full HD, 8K about 16 times. 8K needs a PC with 16 GB of memory, and many players can't show it. Photos, words and the map get sharper; painted backgrounds stay soft.
 - Steadying of shaky clips works on Windows and Linux, not yet on Mac.
 - The app goes online only when you press a map pack download.
 - It was called *Journey Map Video* before version 2. Old projects still open.

@@ -23,6 +23,8 @@ mkdir -p st; for s in map garland lanterns book sketch train tree stars slides g
 i=0; for f in $(ls st/*/*.jpg); do cp $f st/$(printf %03d $i).jpg; i=$((i+1)); done; "$ff" -v error -y -framerate 1 -i st/%03d.jpg -vf "scale=384:-1,tile=3x10" -frames:v 1 "$root/shots/$name-styles.jpg"
 "$app" --auto "2026-05-01 Paris" "2026-05-04 Rome" --style slides --music 11 --pace 2 --height 360 --out film2.mp4 > log2.txt 2> err2.txt || { cat log2.txt err2.txt; exit 1; }
 "$ff" -hide_banner -i film2.mp4 2> info2.txt || true; grep -q "Audio:" info2.txt; echo "music from the app ok"
+# a short piece in 4K and in 8K, with the processor or whatever writes video on this machine
+for k in "2160 3840x2160 24" "4320 7680x4320 5"; do set -- $k; FILM_FRAMES=$3 "$app" --auto "2026-05-01 Paris" "2026-05-04 Rome" --style garland --music 1 --height $1 --out big$1.mp4 > big.txt 2> bige.txt || { cat big.txt bige.txt; exit 1; }; tail -1 big.txt; "$ff" -hide_banner -i big$1.mp4 2> info3.txt || true; grep "Video:" info3.txt; grep -q $2 info3.txt; "$ff" -v error -i big$1.mp4 -f null -; done
 # the window: the app writes "window ready" after it has really drawn five pictures
 export JOURNEY_MAP_TEST=1; lg="$root/t/data/log.txt"; rm -f "$lg"
 ready() { cat "$lg" 2>/dev/null || true; grep -q "window ready" "$lg" || { echo "THE WINDOW DID NOT OPEN"; exit 1; }; echo "window ok"; }
