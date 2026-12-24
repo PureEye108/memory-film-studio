@@ -1,5 +1,9 @@
 target/
-data/
-tools/
+work/
+dist/
+shots/
+t/
+/data/
+/tools/
 *.journey
 *.mp4

@@ -1,5 +1,5 @@
 //! Offline world: country outlines, lakes, rivers, 130,000 places, and extra packs the user downloads.
-use crate::util::*;
+use crate::{lang::{tr, trf}, util::*};
 use flate2::read::GzDecoder;
 use std::io::Read;
 use std::path::Path;
@@ -51,7 +51,7 @@ pub fn write_shapes(path: &Path, s: &[Shape]) -> std::io::Result<()> {
 /// Reads any GeoJSON file (lines and areas) and thins it out so it stays light.
 pub fn read_geojson(path: &Path) -> Result<Vec<Shape>, String> {
     let f = std::fs::File::open(path).map_err(|e| e.to_string())?;
-    let v: serde_json::Value = serde_json::from_reader(std::io::BufReader::new(f)).map_err(|e| format!("This is not a GeoJSON file: {e}"))?;
+    let v: serde_json::Value = serde_json::from_reader(std::io::BufReader::new(f)).map_err(|e| trf("This is not a GeoJSON file: {0}", &[format!("{}", e)]))?;
     fn ring(v: &serde_json::Value) -> Vec<[f32; 2]> {
         let mut o: Vec<[f32; 2]> = vec![];
         let a = v.as_array().map(|a| a.as_slice()).unwrap_or(&[]);
@@ -69,7 +69,7 @@ pub fn read_geojson(path: &Path) -> Result<Vec<Shape>, String> {
         let rings: Vec<_> = match g["type"].as_str()? { "LineString" => vec![ring(&g["coordinates"])], "MultiLineString" | "Polygon" => c.iter().map(ring).collect(), "MultiPolygon" => c.iter().flat_map(|p| p.as_array().into_iter().flatten().map(ring).collect::<Vec<_>>()).collect(), _ => return None };
         Some(shape(f["properties"]["name"].as_str().unwrap_or("").to_string(), 0, rings))
     }).collect();
-    if o.is_empty() { Err("No lines or areas were found in this file.".into()) } else { Ok(o) }
+    if o.is_empty() { Err(tr("No lines or areas were found in this file.").into()) } else { Ok(o) }
 }
 impl World {
     pub fn load() -> World {
@@ -81,7 +81,8 @@ impl World {
     pub fn load_packs(&mut self) {
         self.places.truncate(self.places.iter().position(|p| p.cc.ends_with('+')).unwrap_or(self.places.len()));
         self.provinces.clear();
-        if let Ok(b) = std::fs::read(data_dir("packs").join("provinces.jmg")) { self.provinces = read_shapes(&b); }
+        let own = data_dir("packs").join("provinces.jmg"); let pv = if own.exists() { Some(own) } else { shipped("packs/provinces.jmg") };
+        if let Some(Ok(b)) = pv.map(std::fs::read) { self.provinces = read_shapes(&b); }
         for e in std::fs::read_dir(data_dir("packs")).into_iter().flatten().flatten() {
             let n = e.file_name().to_string_lossy().to_string();
             if n.starts_with("custom-") && n.ends_with(".jmg") { if let Ok(b) = std::fs::read(e.path()) { self.provinces.extend(read_shapes(&b)); } }

@@ -1,5 +1,5 @@
 //! The project file: events, choices and texts. Everything here can be changed by hand.
-use crate::{media::*, util::*, world::World};
+use crate::{lang::{in_lang, trf}, media::*, util::*, world::World};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
 
@@ -21,10 +21,12 @@ pub struct Project {
 impl PartialEq for Item { fn eq(&self, o: &Item) -> bool { self.path == o.path && self.time == o.time && self.lat == o.lat && self.lon == o.lon && self.focus == o.focus } }
 impl Default for Project {
     fn default() -> Self {
-        Project { items: vec![], events: vec![], area: Area { kind: "auto".into(), name: String::new(), bb: [100.6, 7.6, 115.3, 23.8] }, vi: true, letter: "Các anh chị em thân mến,\nđây là hành trình của chúng ta.".into(), title: "Một năm bên nhau".into(), year: String::new(), over: String::new(), under: "Our Year Together".into(), ends: vec!["Cảm ơn tất cả\nvì những ngày bên nhau.".into()],
+        let vi = crate::lang::current() == "vi"; let l = crate::lang::current(); let t = |k: &str| in_lang(k, l);
+        Project { items: vec![], events: vec![], area: Area { kind: "auto".into(), name: String::new(), bb: [100.6, 7.6, 115.3, 23.8] }, vi, letter: t(LETTER), title: t(TITLE), year: String::new(), over: String::new(), under: if vi { TITLE.into() } else { String::new() }, ends: vec![t(THANKS)],
             decor: "flowers".into(), wood: "light".into(), music: None, music_from: 0., pace: 0, clip_sound: false, steady: true, per_event: 4, islands: true, names: true, rivers: true, provinces: false, gap_h: 30., gap_km: 45., follow: true }
     }
 }
+const LETTER: &str = "Dear friends,\nthis is our journey."; const TITLE: &str = "Our Year Together"; const THANKS: &str = "Thank you\nfor all these days together.";
 pub const MONTH: [&str; 12] = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 pub fn month_name(t: i64, vi: bool) -> String { let c = civil(t); if vi { format!("Tháng {}, {}", c.1, c.0) } else { format!("{} {}", MONTH[(c.1 - 1) as usize], c.0) } }
 pub fn date_text(a: i64, b: i64, vi: bool) -> String {
@@ -95,8 +97,14 @@ impl Project {
         e.clip = v; e.clip_at = v.map_or(0., |i| { let d = self.items[i].dur; if d < 9. { 0. } else { (d * 0.3).min(d - 8.) } });
         e.picks = o; if e.picks.is_empty() && e.clip.is_none() { e.on = false; }
     }
+    /// after the film's language was changed: standard texts follow, own texts stay
+    pub fn swap_texts(&mut self) {
+        let to = if self.vi { "vi" } else if crate::lang::current() == "vi" { "en" } else { crate::lang::current() };
+        let f = |k: &str, s: &mut String| if crate::lang::LANGS.iter().any(|l| in_lang(k, l.0) == *s) { *s = in_lang(k, to); };
+        f(LETTER, &mut self.letter); f(TITLE, &mut self.title); for e in &mut self.ends { f(THANKS, e); } if !self.vi && self.under == self.title { self.under.clear(); }
+    }
     pub fn save(&self, p: &std::path::Path) -> Result<(), String> { let t = p.with_extension("tmp"); std::fs::write(&t, serde_json::to_vec_pretty(self).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?; std::fs::rename(&t, p).map_err(|e| e.to_string()) }
-    pub fn load(p: &std::path::Path) -> Result<Project, String> { let mut q: Project = serde_json::from_slice(&std::fs::read(p).map_err(|e| e.to_string())?).map_err(|e| format!("This project file can't be read: {e}"))?; let n = q.items.len(); for e in &mut q.events { e.items.retain(|i| *i < n); e.picks.retain(|i| *i < n); if e.clip.map_or(false, |i| i >= n) { e.clip = None; } } Ok(q) }
+    pub fn load(p: &std::path::Path) -> Result<Project, String> { let mut q: Project = serde_json::from_slice(&std::fs::read(p).map_err(|e| e.to_string())?).map_err(|e| trf("This project file can't be read: {0}", &[format!("{}", e)]))?; let n = q.items.len(); for e in &mut q.events { e.items.retain(|i| *i < n); e.picks.retain(|i| *i < n); if e.clip.map_or(false, |i| i >= n) { e.clip = None; } } Ok(q) }
 }
 fn camera_folder(s: &str) -> bool { let f = fold(s); let k: String = f.chars().filter(|c| c.is_alphanumeric()).collect(); ["dcim", "camera", "photos", "photo", "pictures", "images", "image", "video", "videos", "download", "downloads", "whatsappimages", "whatsappvideo", "screenshots", "new folder", "export", "exports", "selected", "jpeg", "jpg", "raw", "edited", "zalo"].iter().any(|x| k == x.replace(' ', "")) || (k.len() == 8 && k[..3].chars().all(|c| c.is_ascii_digit())) }
 fn clean_title(s: &str) -> String {

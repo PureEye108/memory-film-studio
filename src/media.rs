@@ -3,6 +3,7 @@ use crate::{util::*, world::World};
 use image::{DynamicImage, RgbaImage};
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
+#[cfg(target_os = "macos")] use std::process::Command;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering::*};
 
 #[derive(Clone, Serialize, Deserialize, PartialEq, Debug, Copy)]
@@ -69,7 +70,12 @@ fn by_ffmpeg(p: &Path, at: f32, want: u32) -> Option<DynamicImage> {
     image::load_from_memory(&o.stdout).ok()
 }
 /// iPhone photos are stored in tiles; ffmpeg joins them itself when no filter is asked for
-fn heic(p: &Path) -> Option<DynamicImage> { let o = tool("ffmpeg").args(["-v", "error", "-i"]).arg(p).args(["-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "2", "-"]).stdin(std::process::Stdio::null()).output().ok()?; jpeg(&o.stdout, 0) }
+fn heic(p: &Path) -> Option<DynamicImage> {
+    #[cfg(target_os = "macos")] { // macOS reads its own format best
+        let t = data_dir("cache").join(format!("heic-{}-{:016x}.jpg", std::process::id(), hash(&p.display().to_string()))); let ok = Command::new("sips").args(["-s", "format", "jpeg", "-s", "formatOptions", "92"]).arg(p).arg("--out").arg(&t).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::null()).status().map_or(false, |s| s.success());
+        let b = std::fs::read(&t).ok(); let _ = std::fs::remove_file(&t); if let (true, Some(b)) = (ok, b) { let o = exif_of(&b).and_then(|x| x.get_field(exif::Tag::Orientation, exif::In::PRIMARY).and_then(|f| f.value.get_uint(0))).unwrap_or(1); if let Some(i) = jpeg(&b, 0) { return Some(turn(i, o)); } }
+    }
+    let o = tool("ffmpeg").args(["-v", "error", "-i"]).arg(p).args(["-frames:v", "1", "-f", "image2pipe", "-c:v", "mjpeg", "-q:v", "2", "-"]).stdin(std::process::Stdio::null()).output().ok()?; jpeg(&o.stdout, 0) }
 /// Opens any photo, or one frame of a video. `want` = wanted long side (0 = full size).
 pub fn open_image(p: &Path, want: u32, at: f32) -> Option<RgbaImage> {
     let e = ext(p);

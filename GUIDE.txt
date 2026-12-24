@@ -5,9 +5,13 @@ a map of your places, photos laid down one by one, travel by van or plane.
 It works offline and without AI. Your files are only read, never changed.
 
 START
-  Double-click  Journey Map Video.exe
-  Windows may show a blue "protected your PC" box the first time, because the
-  app is not signed: More info > Run anyway.
+  Windows  Double-click  Journey Map Video.exe
+           "Windows protected your PC" the first time: More info > Run anyway.
+  Mac      Drag the app to Applications and open it. The first time, close the warning,
+           then: System Settings > Privacy & Security > Open Anyway.
+  Linux    Allow the file to run (chmod +x), then double-click.
+  The warnings appear because the app is not signed.
+  Language: top right. English, Tieng Viet, Francais, Espanol, Deutsch.
 
 THE FIVE STEPS
   1 Photos          Drop folders or files. Photos, iPhone HEIC, camera RAW and videos.
@@ -37,12 +41,20 @@ HOW IT FINDS DATE AND PLACE
   named like "2026-08-05 Hoi An" and the app reads both from the name.
 
 FILES
-  tools\ffmpeg.exe    reads and writes video. Keep it beside the app.
-  data\projects       "last session" is saved by itself every few seconds
-  data\packs          map packs
-  data\cache          small pictures; you may delete this folder when the app is closed
-  data\log.txt        details if something goes wrong
-  Source code: github.com/PureEye108/journey-map-video
+  The app keeps its own data here (Project > Show the app's data folder):
+    Windows  the "data" folder beside the app
+    Mac      Library/Application Support/Journey Map Video
+    Linux    ~/.local/share/journey-map-video
+  projects     "last session" is saved by itself every few seconds
+  packs        map packs you downloaded
+  cache        small pictures; you may delete this folder when the app is closed
+  log.txt      details if something goes wrong
+  Keep the files that came with the app (tools, packs) beside it.
+
+CONTACT
+  pureeye.art
+  Problems, ideas, new versions, source code:
+  github.com/PureEye108/journey-map-video
 
 WITHOUT THE WINDOW
   "Journey Map Video.exe" --auto "D:\Photos\2026" --area Vietnam --music song.mp3 --out film.mp4

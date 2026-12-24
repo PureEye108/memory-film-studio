@@ -1,5 +1,5 @@
 //! Lays the story out on the table and plans the camera.
-use crate::{draw2d::*, engine::*, map::*, media, project::*, util::*, world::*};
+use crate::{lang::{tr, trf}, draw2d::*, engine::*, map::*, media, project::*, util::*, world::*};
 use image::RgbaImage;
 use rayon::prelude::*;
 use std::sync::{atomic::{AtomicU64, Ordering::*}, Arc, Mutex};
@@ -80,9 +80,9 @@ pub const PACE: [(&str, f64); 3] = [("Slow and calm", 0.98), ("Medium", 0.8), ("
 
 struct Job { path: std::path::PathBuf, focus: Option<[f32; 2]>, cap: String, asp: f64, w: f64, x: f64, y: f64, r: f64, z: f64, t0: f64, clip: Option<(f64, f64, f64, bool, usize)> }
 pub fn build(p: &Project, w: &World, beats: &Beats, quality: f64, pr: &media::Progress, steady: &(dyn Fn(usize, f64, f64) -> Option<std::path::PathBuf> + Sync)) -> Result<Scene, String> {
-    let ev: Vec<&Event> = p.events.iter().filter(|e| e.on && (!e.picks.is_empty() || e.clip.is_some())).collect(); if ev.is_empty() { return Err("There is nothing to show yet. Add photos, and keep at least one event switched on.".into()); }
+    let ev: Vec<&Event> = p.events.iter().filter(|e| e.on && (!e.picks.is_empty() || e.clip.is_some())).collect(); if ev.is_empty() { return Err(tr("There is nothing to show yet. Add photos, and keep at least one event switched on.").into()); }
     let live = quality < 0.6; let proj = Proj::new(area_box(p, w)); let (mw, mh) = (proj.w, proj.h); let ld = 1.5; // a print needs 1.5 s to settle
-    pr.say("Painting the map…"); let ppu = (340. * quality).min((46e6 / (mw * mh)).sqrt()); let map = Arc::new(Tex::new(paint(p, w, &proj, ppu, true))); if pr.stop.load(Relaxed) { return Err("Stopped".into()); }
+    pr.say(tr("Painting the map…")); let ppu = (340. * quality).min((46e6 / (mw * mh)).sqrt()); let map = Arc::new(Tex::new(paint(p, w, &proj, ppu, true))); if pr.stop.load(Relaxed) { return Err("Stopped".into()); }
     let wd = image::load_from_memory(if p.wood == "dark" { include_bytes!("../assets/wood_dark.jpg") } else { include_bytes!("../assets/wood_light.jpg") }).map_err(|e| e.to_string())?.to_rgba8(); let mut wt = Tex::new(Img::from_rgba(&wd)); wt.reflect = true;
     // places on the table: columns left and right of the map
     let n = ev.len(); let rows = if n <= 2 { 1 } else if n <= 4 { 2 } else if n <= 6 { 3 } else if n <= 18 { 4 } else if n <= 48 { 6 } else { 8 }; let cols = (n as f64 / rows as f64 / 2.).ceil() as usize; let cx = |k: usize| mw / 2. + 5.4 + 9.8 * k as f64; let ry = |r: usize| (r as f64 - (rows as f64 - 1.) / 2.) * 7.8;
@@ -133,9 +133,9 @@ pub fn build(p: &Project, w: &World, beats: &Beats, quality: f64, pr: &media::Pr
     let used_cols = cols as f64; let halfw = mw / 2. + 5.4 + 9.8 * (used_cols - 1.) + 5.2; let halfh = (mh / 2. + if ne > 0 { 6.4 } else { 1. }).max(rows as f64 * 3.9 + 0.5).max(mh / 2. + 6.6); let far = (halfw / 0.4663).max(halfh / 0.2623) * 1.02;
     key(b + 3.6, 0., 0.2, far * 0.97, 4., 0.); key(b + 9.5, 0., 0.1, far, 3., 0.); let len = beats.at(b + 9.5) + 2.8;
     // photos and clips
-    pr.total.store(jobs.len().max(1), Relaxed); pr.done.store(0, Relaxed); pr.say("Preparing the pictures…");
+    pr.total.store(jobs.len().max(1), Relaxed); pr.done.store(0, Relaxed); pr.say(tr("Preparing the pictures…"));
     let made: Vec<Result<Card, String>> = jobs.into_par_iter().map(|j| {
-        if pr.stop.load(Relaxed) { return Err("Stopped".into()); } let ck = j.clip; let pic = media::open_image(&j.path, if ck.is_some() { 900 } else { 620 }, ck.map_or(0., |c| c.0 as f32)).ok_or(format!("Can't open {}", j.path.display()))?; let pic = crop(&pic, j.asp, j.focus); let (im, rc) = polaroid(&pic, 440, j.asp, &j.cap); let small = Arc::new(Tex::new(im)); let h = j.w * small.aspect(); pr.done.fetch_add(1, Relaxed);
+        if pr.stop.load(Relaxed) { return Err("Stopped".into()); } let ck = j.clip; let pic = media::open_image(&j.path, if ck.is_some() { 900 } else { 620 }, ck.map_or(0., |c| c.0 as f32)).ok_or(trf("Can't open {0}", &[format!("{}", j.path.display())]))?; let pic = crop(&pic, j.asp, j.focus); let (im, rc) = polaroid(&pic, 440, j.asp, &j.cap); let small = Arc::new(Tex::new(im)); let h = j.w * small.aspect(); pr.done.fetch_add(1, Relaxed);
         let clip = ck.map(|(from, t0, t1, dive, item)| { let pw = if live { 640 } else if dive { 1920 } else { 1080 }; let ph = (pw as f64 * j.asp) as usize / 2 * 2; let (path, from) = match steady(item, from, t1 - t0 + 0.6) { Some(q) => (q, 0.), None => (j.path.clone(), from) }; ClipOn { sound: (j.path.clone(), ck.unwrap().0), path, from, t0, t1, rect: rc, pw, ph, dive, item, reader: Mutex::new(None) } });
         Ok(Card { x: j.x, y: j.y, w: j.w, h, r: j.r, z: j.z, t0: j.t0, face: Face::Photo { path: j.path, focus: j.focus, asp: j.asp, cap: j.cap, small, full: Mutex::new((None, 0)) }, clip })
     }).collect();

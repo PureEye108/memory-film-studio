@@ -11,10 +11,13 @@ The code of Journey Map Video is under the MIT licence (see `LICENSE`). It uses 
 | [FFmpeg](https://ffmpeg.org) | reading and writing video; a separate program in the download, not part of this source | GPL v3, text in `licenses/` |
 | [egui](https://github.com/emilk/egui) and the other Rust crates in `Cargo.lock` | window, images, sound analysis | mostly MIT or Apache-2.0, see each crate |
 
-## FFmpeg in the download
+## FFmpeg in the downloads
 
-`tools\ffmpeg.exe` is the unchanged "win64-gpl" build from
-[BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds), version `N-130592-g2f9b44c128-20261223`.
-Its source is FFmpeg at commit [`2f9b44c128`](https://github.com/FFmpeg/FFmpeg/commit/2f9b44c128);
-the build scripts and the sources of the libraries inside it are listed in the BtbN repository.
+FFmpeg is a separate program inside each download, unchanged from these builds:
+
+- Windows and Linux: the "gpl" builds of [BtbN/FFmpeg-Builds](https://github.com/BtbN/FFmpeg-Builds)
+- macOS: the builds of [ffmpeg.martin-riedl.de](https://ffmpeg.martin-riedl.de) (on macOS the program's signature is replaced)
+
+The exact version is written in `FFmpeg-version.txt` beside the licences in each download. The source is
+[FFmpeg](https://github.com/FFmpeg/FFmpeg) at that version; build scripts and library sources are listed on the two pages above.
 You may replace it with any other FFmpeg build.

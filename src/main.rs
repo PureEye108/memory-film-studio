@@ -1,5 +1,5 @@
 #![cfg_attr(all(windows, not(debug_assertions)), windows_subsystem = "windows")]
-mod draw2d; mod engine; mod export; mod map; mod media; mod music; mod packs; mod project; mod scene; mod ui; mod util; mod world;
+mod draw2d; mod engine; mod export; mod lang; mod map; mod media; mod music; mod packs; mod project; mod scene; mod ui; mod util; mod world;
 use std::{path::PathBuf, sync::atomic::Ordering::*, sync::Arc};
 
 /// Command line: journey-map --auto FOLDER [FOLDER...] --out film.mp4 [--area Vietnam] [--music x.mp3] [--height 1080] [--stills 12,40] [--project p.json]
@@ -16,7 +16,13 @@ fn cli(a: &[String]) -> Result<(), String> {
 }
 fn main() {
     std::panic::set_hook(Box::new(|i| util::log(&format!("error: {i}"))));
-    let a: Vec<String> = std::env::args().skip(1).collect();
+    let a: Vec<String> = std::env::args().skip(1).collect(); if !a.iter().any(|x| x.starts_with("--")) { lang::start(); }
     if a.iter().any(|x| x.starts_with("--")) { if let Err(e) = cli(&a) { eprintln!("{e}"); util::log(&e); std::process::exit(1); } return; }
-    if let Err(e) = ui::run(a.first().map(PathBuf::from)) { util::log(&e); rfd::MessageDialog::new().set_title("Journey Map Video").set_description(format!("The window could not open.\n{e}")).show(); }
+    let r = std::panic::catch_unwind(|| ui::run(a.first().map(PathBuf::from))).unwrap_or_else(|_| Err("The window failed.".into()));
+    if let Err(e) = r {
+        util::log(&e);
+        // some PCs have no OpenGL (virtual machines, Windows on ARM): try again with Direct3D
+        #[cfg(windows)] if std::env::var_os("JOURNEY_MAP_D3D").is_none() { if let Ok(x) = std::env::current_exe() { if std::process::Command::new(x).args(&a).env("JOURNEY_MAP_D3D", "1").spawn().is_ok() { return; } } }
+        rfd::MessageDialog::new().set_title("Journey Map Video").set_description(format!("The window could not open.\n{e}")).show(); std::process::exit(1);
+    }
 }

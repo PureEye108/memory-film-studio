@@ -1,5 +1,5 @@
 //! Music: finds the beat, lays the track under the film, lowers it under spoken clips.
-use crate::{media::Progress, scene::*, util::*};
+use crate::{lang::tr, media::Progress, scene::*, util::*};
 use rustfft::num_complex::Complex;
 use std::path::Path;
 
@@ -30,7 +30,7 @@ pub fn lead(found: &[f64]) -> f64 { found.first().copied().unwrap_or(0.) }
 /// Writes the finished sound track. Returns false when there is no sound at all.
 pub fn mix(music: Option<(&Path, f64)>, sc: &Scene, clip_sound: bool, out: &Path, pr: &Progress) -> Result<bool, String> {
     const R: usize = 48000; let n = (sc.len * R as f64) as usize; let mut o = vec![[0f32; 2]; n]; let mut any = false;
-    if let Some((p, from)) = music { pr.say("Preparing the music…"); let a = pcm(p, R as u32, 2, from, sc.len + 1.); let mut a: Vec<[f32; 2]> = a.chunks_exact(2).map(|c| [c[0] as f32, c[1] as f32]).collect(); if a.len() < R { return Err("The music file could not be read.".into()); }
+    if let Some((p, from)) = music { pr.say(tr("Preparing the music…")); let a = pcm(p, R as u32, 2, from, sc.len + 1.); let mut a: Vec<[f32; 2]> = a.chunks_exact(2).map(|c| [c[0] as f32, c[1] as f32]).collect(); if a.len() < R { return Err(tr("The music file could not be read.").into()); }
         while a.len() > R && a.last().map_or(false, |v| v[0].abs() + v[1].abs() < 200.) { a.pop(); }
         let first = if a.len() < n && from > 0. { let f = pcm(p, R as u32, 2, 0., 0.); f.chunks_exact(2).map(|c| [c[0] as f32, c[1] as f32]).collect() } else { a.clone() }; let xf = (3 * R).min(a.len() / 4); let mut pos = 0usize; let mut src = &a;
         loop { for (i, v) in src.iter().enumerate() { let j = pos + i; if j >= n { break; } let g = if pos > 0 && i < xf { i as f32 / xf as f32 } else { 1. }; let q = if i + xf > src.len() && pos + src.len() < n { (src.len() - i) as f32 / xf as f32 } else { 1. }; for c in 0..2 { o[j][c] += v[c] * (g * q).sqrt(); } } if pos + src.len() >= n { break; } pos += src.len() - xf; src = &first; } any = true; }

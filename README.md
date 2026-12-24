@@ -2,15 +2,31 @@
 
 **Turn your photos and videos into a calm journey film: a paper map on a wooden table, photos laid down one by one, travel by van or paper plane.**
 
-A free Windows app. It works offline, without AI, without an account. Your photos are only read, never changed, and never leave your PC.
+A free app for **Windows, macOS and Linux**, in English, Tiếng Việt, Français, Español and Deutsch. It works offline, without AI, without an account. Your photos are only read, never changed, and never leave your computer.
 
 ![A van drives along the paper map from Brussels to Paris](docs/journey.jpg)
 
 ## Download
 
-**[Get the latest version](https://github.com/PureEye108/journey-map-video/releases/latest)**: download the zip, unpack it, and double-click `Journey Map Video.exe`. Windows 10 or 11, 64-bit.
+**[Get the latest version](https://github.com/PureEye108/journey-map-video/releases/latest)** and pick the file for your computer:
 
-The app is not signed, so Windows may show "Windows protected your PC" the first time: choose *More info*, then *Run anyway*.
+| Your computer | File | Start it |
+|---|---|---|
+| Windows 10 or 11 | `…-windows-x64.zip` | unpack, double-click `Journey Map Video.exe` |
+| Windows on ARM (Snapdragon) | `…-windows-arm64.zip` | the same |
+| Mac with Apple chip (M1 or newer) | `…-macos-apple.dmg` | open, drag the app to Applications |
+| Mac with Intel chip | `…-macos-intel.dmg` | the same |
+| Linux, most PCs | `…-linux-x64.AppImage` or `.tar.gz` | allow it to run, then double-click |
+| Linux on ARM | `…-linux-arm64.AppImage` or `.tar.gz` | the same |
+
+macOS 12 or newer. Linux with glibc 2.35 or newer (Ubuntu 22.04, Fedora 36, Debian 12 and later).
+
+**The app is not signed**, because signing costs money every year. The first time:
+
+- **Windows:** "Windows protected your PC" → *More info* → *Run anyway*.
+- **Mac:** open the app once, close the warning, then go to *System Settings → Privacy & Security* and press *Open Anyway*.
+
+There is no version for phones and tablets.
 
 ## Five steps
 
@@ -34,9 +50,10 @@ More in [GUIDE.txt](GUIDE.txt).
 
 ## Good to know
 
-- Version 1.0 is new and has been tested on few computers. Please report problems under *Issues*, with `data\log.txt` from the app's folder. Remove file names you don't want to show.
+- The app is new. Each version is built and tried automatically on all six systems, but it has been used on few real computers. Please [report problems](https://github.com/PureEye108/journey-map-video/issues) and add `log.txt` (*Project → Show the app's data folder*). Remove file names you don't want to show.
+- Change the language at the top right.
 - The first reading of a big folder is slow. After that it is remembered.
-- Pictures are drawn by the processor, so a fast PC makes the video sooner. NVIDIA, Intel or AMD video encoding is used when it is available.
+- Pictures are drawn by the processor, so a fast PC makes the video sooner. The video encoder of a NVIDIA, Intel, AMD or Apple chip is used when it is available.
 - The app goes online only when you press a map pack download.
 
 ## Build it yourself
@@ -45,7 +62,9 @@ More in [GUIDE.txt](GUIDE.txt).
 cargo build --release
 ```
 
-Put `ffmpeg.exe` in a `tools` folder beside the program, or have it on the PATH. From Linux, use the target `x86_64-pc-windows-gnu`. Tests: `cargo test --release`.
+Put `ffmpeg` in a `tools` folder beside the program, or have it on the PATH. Tests: `cargo test --release`. The downloads are made by `scripts/package.sh`, see `.github/workflows/build.yml`.
+
+**Add a language:** add a column to `assets/lang.txt` and a line in `src/lang.rs`. A test checks that nothing is missing.
 
 Without the window:
 
@@ -55,9 +74,17 @@ journey-map-video --auto "D:\Photos\2026" --area Vietnam --music song.mp3 --out 
 
 ## Tiếng Việt
 
-Ứng dụng Windows miễn phí, chạy không cần mạng, không dùng AI: chọn ảnh và video, ứng dụng tự xếp theo ngày và nơi chụp, bạn sửa lại bằng tay nếu cần, chọn bản đồ (Việt Nam, châu Âu hay bất kỳ nước nào), thêm lời và nhạc, rồi tạo video hành trình. Bản đồ có Quần đảo Hoàng Sa và Quần đảo Trường Sa.
+Ứng dụng miễn phí cho Windows, macOS và Linux, có tiếng Việt, chạy không cần mạng, không dùng AI: chọn ảnh và video, ứng dụng tự xếp theo ngày và nơi chụp, bạn sửa lại bằng tay nếu cần, chọn bản đồ (Việt Nam, châu Âu hay bất kỳ nước nào), thêm lời và nhạc, rồi tạo video hành trình. Bản đồ có Quần đảo Hoàng Sa và Quần đảo Trường Sa.
 
-[Tải bản mới nhất](https://github.com/PureEye108/journey-map-video/releases/latest), giải nén rồi mở `Journey Map Video.exe`.
+[Tải bản mới nhất](https://github.com/PureEye108/journey-map-video/releases/latest), chọn tệp cho máy của bạn: Windows (`windows-x64.zip`), Mac chip Apple (`macos-apple.dmg`), Mac chip Intel (`macos-intel.dmg`) hoặc Linux. Chọn ngôn ngữ ở góc trên bên phải.
+
+Lần đầu mở, máy có thể cảnh báo vì ứng dụng chưa được ký. Trên Windows: *More info → Run anyway*. Trên Mac: *System Settings → Privacy & Security → Open Anyway*.
+
+Liên hệ: [pureeye.art](https://pureeye.art/#contact)
+
+## Contact
+
+[pureeye.art](https://pureeye.art/#contact) · [report a problem or suggest an idea](https://github.com/PureEye108/journey-map-video/issues)
 
 ## Licence
 

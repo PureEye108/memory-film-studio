@@ -1,0 +1,284 @@
+Reading photos and videos…|Đang đọc ảnh và video…|Lecture des photos et vidéos…|Leyendo fotos y vídeos…|Fotos und Videos werden gelesen…
+Preparing the preview…|Đang chuẩn bị bản xem thử…|Préparation de l'aperçu…|Preparando la vista previa…|Vorschau wird vorbereitet…
+Something went wrong while preparing the preview. Details are in log.txt in the app's data folder.|Có lỗi khi chuẩn bị bản xem thử. Chi tiết nằm trong log.txt ở thư mục dữ liệu của ứng dụng.|Un problème est survenu pendant la préparation de l'aperçu. Détails dans log.txt, dans le dossier de données de l'application.|Algo falló al preparar la vista previa. Los detalles están en log.txt, en la carpeta de datos de la aplicación.|Beim Vorbereiten der Vorschau ist etwas schiefgegangen. Details stehen in log.txt im Datenordner der App.
+Making the quick preview…|Đang làm bản xem nhanh…|Création de l'aperçu rapide…|Creando la vista previa rápida…|Schnellvorschau wird erstellt…
+Making the video…|Đang làm video…|Création de la vidéo…|Creando el vídeo…|Video wird erstellt…
+Something went wrong while drawing. Details are in log.txt in the app's data folder.|Có lỗi khi vẽ phim. Chi tiết nằm trong log.txt ở thư mục dữ liệu của ứng dụng.|Un problème est survenu pendant le dessin. Détails dans log.txt, dans le dossier de données de l'application.|Algo falló al dibujar. Los detalles están en log.txt, en la carpeta de datos de la aplicación.|Beim Zeichnen ist etwas schiefgegangen. Details stehen in log.txt im Datenordner der App.
+Ready: {0} long, made in {1}.|Xong: dài {0}, làm trong {1}.|Terminé : durée {0}, créé en {1}.|Listo: dura {0}, creado en {1}.|Fertig: {0} lang, erstellt in {1}.
+Journey project|Dự án hành trình|Projet de voyage|Proyecto de viaje|Reiseprojekt
+Project saved.|Đã lưu dự án.|Projet enregistré.|Proyecto guardado.|Projekt gespeichert.
+Not saved: {0}|Chưa lưu được: {0}|Non enregistré : {0}|No se guardó: {0}|Nicht gespeichert: {0}
+No new photos or videos were found there.|Không tìm thấy ảnh hay video mới ở đó.|Aucune nouvelle photo ou vidéo trouvée à cet endroit.|No se encontraron fotos ni vídeos nuevos ahí.|Dort wurden keine neuen Fotos oder Videos gefunden.
+Making the small copy…|Đang làm bản nhỏ…|Création de la petite copie…|Creando la copia pequeña…|Kleine Kopie wird erstellt…
+The video and its small copy are ready.|Video và bản nhỏ đã xong.|La vidéo et sa petite copie sont prêtes.|El vídeo y su copia pequeña están listos.|Das Video und die kleine Kopie sind fertig.
+The video is still being made. Press Stop first, then close.|Video đang được làm. Hãy bấm Dừng trước rồi đóng.|La vidéo est en cours de création. Appuyez d'abord sur Arrêter, puis fermez.|El vídeo aún se está creando. Pulse primero Detener y luego cierre.|Das Video wird noch erstellt. Bitte zuerst auf Stopp drücken, dann schließen.
+Photos|Ảnh|Photos|Fotos|Fotos
+Sort|Sắp xếp|Trier|Ordenar|Sortieren
+Map|Bản đồ|Carte|Mapa|Karte
+Text and music|Lời và nhạc|Textes et musique|Textos y música|Text und Musik
+Make video|Làm video|Créer la vidéo|Crear el vídeo|Video erstellen
+Project|Dự án|Projet|Proyecto|Projekt
+New|Mới|Nouveau|Nuevo|Neu
+Open…|Mở…|Ouvrir…|Abrir…|Öffnen…
+Save|Lưu|Enregistrer|Guardar|Speichern
+Save as…|Lưu thành…|Enregistrer sous…|Guardar como…|Speichern unter…
+Show the app's data folder|Mở thư mục dữ liệu của ứng dụng|Ouvrir le dossier de données|Abrir la carpeta de datos|Datenordner der App öffnen
+Redo|Làm lại|Rétablir|Rehacer|Wiederholen
+Undo|Hoàn tác|Annuler|Deshacer|Rückgängig
+Stop|Dừng|Arrêter|Detener|Stopp
+Stopped|Đã dừng|Arrêté|Detenido|Gestoppt
+Stopping… finishing the current step|Đang dừng… làm nốt bước này|Arrêt… fin de l'étape en cours|Deteniendo… terminando el paso actual|Wird gestoppt… der aktuelle Schritt wird beendet
+Next  ▶|Tiếp  ▶|Suivant  ▶|Siguiente  ▶|Weiter  ▶
+Drop photos, videos or folders here|Thả ảnh, video hoặc thư mục vào đây|Déposez ici des photos, vidéos ou dossiers|Suelte aquí fotos, vídeos o carpetas|Fotos, Videos oder Ordner hier ablegen
+{0} of the photos are not where they were. Is the drive connected?|{0} ảnh không còn ở chỗ cũ. Ổ đĩa đã được kết nối chưa?|{0} photos ne sont plus à leur place. Le disque est-il connecté ?|{0} fotos ya no están en su sitio. ¿Está conectado el disco?|{0} Fotos sind nicht mehr am alten Ort. Ist das Laufwerk verbunden?
+Choose photos and videos|Chọn ảnh và video|Choisir des photos et des vidéos|Elegir fotos y vídeos|Fotos und Videos auswählen
+Your files are only read, never changed or moved.|Ứng dụng chỉ đọc, không sửa hay di chuyển tệp của bạn.|Vos fichiers sont seulement lus, jamais modifiés ni déplacés.|Sus archivos solo se leen, nunca se cambian ni se mueven.|Ihre Dateien werden nur gelesen, nie verändert oder verschoben.
+Drop folders or files here|Thả thư mục hoặc tệp vào đây|Déposez ici des dossiers ou des fichiers|Suelte aquí carpetas o archivos|Ordner oder Dateien hier ablegen
+Add a folder|Thêm thư mục|Ajouter un dossier|Añadir carpeta|Ordner hinzufügen
+Choose folders|Chọn thư mục|Choisir des dossiers|Elegir carpetas|Ordner auswählen
+Add files|Thêm tệp|Ajouter des fichiers|Añadir archivos|Dateien hinzufügen
+{0} photos and {1} videos in this project|Dự án này có {0} ảnh và {1} video|{0} photos et {1} vidéos dans ce projet|{0} fotos y {1} vídeos en este proyecto|{0} Fotos und {1} Videos in diesem Projekt
+{0} know their place from the camera or phone.|{0} tệp có sẵn nơi chụp từ máy ảnh hoặc điện thoại.|{0} connaissent leur lieu grâce à l'appareil ou au téléphone.|{0} tienen el lugar guardado por la cámara o el teléfono.|{0} kennen ihren Ort durch Kamera oder Handy.
+{0} have no place yet. You can set it in step 2, for a whole event at once.|{0} tệp chưa có nơi chụp. Bạn có thể đặt ở bước 2, cho cả một sự kiện cùng lúc.|{0} n'ont pas encore de lieu. Vous pouvez l'indiquer à l'étape 2, pour tout un événement à la fois.|{0} aún no tienen lugar. Puede indicarlo en el paso 2, para todo un evento a la vez.|{0} haben noch keinen Ort. Sie können ihn in Schritt 2 für ein ganzes Ereignis auf einmal festlegen.
+{0} have no date inside. They use the file's date, which may be wrong.|{0} tệp không có ngày chụp bên trong. Ứng dụng dùng ngày của tệp, có thể không đúng.|{0} ne contiennent pas de date. La date du fichier est utilisée, elle peut être fausse.|{0} no tienen fecha dentro. Se usa la fecha del archivo, que puede ser incorrecta.|{0} enthalten kein Datum. Es gilt das Dateidatum, das falsch sein kann.
+Start a new project…|Bắt đầu dự án mới…|Commencer un nouveau projet…|Empezar un proyecto nuevo…|Neues Projekt beginnen…
+{0} files could not be read|{0} tệp không đọc được|{0} fichiers n'ont pas pu être lus|{0} archivos no se pudieron leer|{0} Dateien konnten nicht gelesen werden
+{0} events|{0} sự kiện|{0} événements|{0} eventos|{0} Ereignisse
++ Empty event|+ Sự kiện trống|+ Événement vide|+ Evento vacío|+ Leeres Ereignis
+Then move photos into it|Sau đó chuyển ảnh vào|Déplacez-y ensuite des photos|Luego mueva fotos a él|Danach Fotos hineinverschieben
+New event|Sự kiện mới|Nouvel événement|Evento nuevo|Neues Ereignis
+Automatic sorting|Tự động sắp xếp|Tri automatique|Orden automático|Automatisch sortieren
+A longer pause than this starts a new event|Nghỉ lâu hơn mức này thì tính là sự kiện mới|Une pause plus longue commence un nouvel événement|Una pausa más larga inicia un evento nuevo|Eine längere Pause beginnt ein neues Ereignis
+New event after a pause of|Tách sự kiện mới sau khoảng nghỉ|Nouvel événement après une pause de|Evento nuevo tras una pausa de|Neues Ereignis nach einer Pause von
+or when the place is further away than|hoặc khi nơi chụp cách xa hơn|ou quand le lieu est à plus de|o cuando el lugar está a más de|oder wenn der Ort weiter entfernt ist als
+Sort everything again…|Sắp xếp lại tất cả…|Tout trier à nouveau…|Ordenar todo de nuevo…|Alles neu sortieren…
+Date not certain|Ngày chưa chắc chắn|Date incertaine|Fecha no segura|Datum unsicher
+Show this event in the video|Cho sự kiện này vào video|Montrer cet événement dans la vidéo|Mostrar este evento en el vídeo|Dieses Ereignis im Video zeigen
+(no title)|(chưa có tên)|(sans titre)|(sin título)|(ohne Titel)
+no place yet|chưa có địa điểm|pas encore de lieu|aún sin lugar|noch kein Ort
+{0} (guess)|{0} (đoán)|{0} (supposé)|{0} (supuesto)|{0} (vermutet)
+{0}{1} · {2} files|{0}{1} · {2} tệp|{0}{1} · {2} fichiers|{0}{1} · {2} archivos|{0}{1} · {2} Dateien
+Join with the event above|Gộp với sự kiện trên|Réunir avec l'événement du dessus|Unir con el evento de arriba|Mit dem Ereignis darüber verbinden
+Join with the event below|Gộp với sự kiện dưới|Réunir avec l'événement du dessous|Unir con el evento de abajo|Mit dem Ereignis darunter verbinden
+Move up|Chuyển lên|Monter|Subir|Nach oben
+Move down|Chuyển xuống|Descendre|Bajar|Nach unten
+Add photos in step 1 first.|Hãy thêm ảnh ở bước 1 trước.|Ajoutez d'abord des photos à l'étape 1.|Primero añada fotos en el paso 1.|Fügen Sie zuerst in Schritt 1 Fotos hinzu.
+Title|Tên|Titre|Título|Titel
+Small line|Dòng nhỏ|Petite ligne|Línea pequeña|Kleine Zeile
+for example an English title (optional)|ví dụ tên tiếng Anh (không bắt buộc)|par exemple un titre en anglais (facultatif)|por ejemplo un título en inglés (opcional)|zum Beispiel ein englischer Titel (optional)
+Text|Lời|Texte|Texto|Text
+first line (optional)|dòng thứ nhất (không bắt buộc)|première ligne (facultatif)|primera línea (opcional)|erste Zeile (optional)
+second line (optional)|dòng thứ hai (không bắt buộc)|deuxième ligne (facultatif)|segunda línea (opcional)|zweite Zeile (optional)
+Date shown|Ngày hiện ra|Date affichée|Fecha mostrada|Angezeigtes Datum
+Place|Địa điểm|Lieu|Lugar|Ort
+No place yet|Chưa có địa điểm|Pas encore de lieu|Aún sin lugar|Noch kein Ort
+{0}  (a guess, please check)|{0}  (đoán, xin kiểm tra lại)|{0}  (supposé, à vérifier)|{0}  (supuesto, compruébelo)|{0}  (vermutet, bitte prüfen)
+Remove|Bỏ|Retirer|Quitar|Entfernen
+type a town, province or country…|gõ tên thành phố, tỉnh hoặc nước…|tapez une ville, une région ou un pays…|escriba una ciudad, provincia o país…|Stadt, Region oder Land eingeben…
+Nothing found. Try another spelling, or download detailed names in step 3.|Không tìm thấy. Thử cách viết khác, hoặc tải thêm địa danh ở bước 3.|Rien trouvé. Essayez une autre orthographe ou téléchargez les noms détaillés à l'étape 3.|No se encontró nada. Pruebe otra escritura o descargue nombres detallados en el paso 3.|Nichts gefunden. Andere Schreibweise versuchen oder in Schritt 3 genauere Namen laden.
+On the map|Trên bản đồ|Sur la carte|En el mapa|Auf der Karte
+Travel there by|Đi đến bằng|S'y rendre en|Ir en|Anreise mit
+Plane|Máy bay|Avion|Avión|Flugzeug
+Road|Đường bộ|Route|Carretera|Straße
+No travel|Không di chuyển|Sans trajet|Sin viaje|Keine Fahrt
+Automatic|Tự động|Automatique|Automático|Automatisch
+{0} photos, {1} videos|{0} ảnh, {1} video|{0} photos, {1} vidéos|{0} fotos, {1} vídeos|{0} Fotos, {1} Videos
+{0} photos are in the video|có {0} ảnh trong video|{0} photos sont dans la vidéo|{0} fotos están en el vídeo|{0} Fotos sind im Video
+{0} photos and 1 clip are in the video|có {0} ảnh và 1 đoạn phim trong video|{0} photos et 1 extrait sont dans la vidéo|{0} fotos y 1 clip están en el vídeo|{0} Fotos und 1 Clip sind im Video
+Choose for me|Chọn giúp tôi|Choisir pour moi|Elegir por mí|Für mich auswählen
+Picks sharp, different photos spread over the event|Chọn ảnh rõ, khác nhau, trải đều sự kiện|Choisit des photos nettes et variées, réparties sur l'événement|Elige fotos nítidas y distintas, repartidas por el evento|Wählt scharfe, verschiedene Fotos über das ganze Ereignis
+None|Không|Aucun|Ninguno|Keine
+Click a picture to put it in the video or take it out (up to 6). Cmd+click or Shift+click marks pictures to move. Double-click opens it large.|Bấm vào ảnh để cho vào hoặc bỏ khỏi video (tối đa 6). Cmd+bấm hoặc Shift+bấm để đánh dấu ảnh cần chuyển. Bấm đúp để xem lớn.|Cliquez sur une image pour la mettre dans la vidéo ou l'en retirer (6 au plus). Cmd+clic ou Maj+clic marque les images à déplacer. Un double-clic l'ouvre en grand.|Haga clic en una imagen para ponerla en el vídeo o quitarla (hasta 6). Cmd+clic o Mayús+clic marca imágenes para mover. Doble clic la abre en grande.|Ein Klick nimmt ein Bild ins Video oder heraus (bis zu 6). Cmd+Klick oder Umschalt+Klick markiert Bilder zum Verschieben. Doppelklick zeigt es groß.
+Click a picture to put it in the video or take it out (up to 6). Ctrl+click or Shift+click marks pictures to move. Double-click opens it large.|Bấm vào ảnh để cho vào hoặc bỏ khỏi video (tối đa 6). Ctrl+bấm hoặc Shift+bấm để đánh dấu ảnh cần chuyển. Bấm đúp để xem lớn.|Cliquez sur une image pour la mettre dans la vidéo ou l'en retirer (6 au plus). Ctrl+clic ou Maj+clic marque les images à déplacer. Un double-clic l'ouvre en grand.|Haga clic en una imagen para ponerla en el vídeo o quitarla (hasta 6). Ctrl+clic o Mayús+clic marca imágenes para mover. Doble clic la abre en grande.|Ein Klick nimmt ein Bild ins Video oder heraus (bis zu 6). Strg+Klick oder Umschalt+Klick markiert Bilder zum Verschieben. Doppelklick zeigt es groß.
+Clip starts at|Đoạn phim bắt đầu từ|L'extrait commence à|El clip empieza en|Clip beginnt bei
+Play the video file|Mở tệp video|Lire le fichier vidéo|Reproducir el archivo de vídeo|Videodatei abspielen
+{0} marked|Đã đánh dấu {0}|{0} marquées|{0} marcadas|{0} markiert
+Make a new event|Tạo sự kiện mới|Créer un événement|Crear un evento nuevo|Neues Ereignis anlegen
+Move to event…|Chuyển sang sự kiện…|Déplacer vers…|Mover al evento…|In Ereignis verschieben…
+Change date…|Đổi ngày…|Changer la date…|Cambiar la fecha…|Datum ändern…
+Day.month.year, for example 05.08.2026|Ngày.tháng.năm, ví dụ 05.08.2026|Jour.mois.année, par exemple 05.08.2026|Día.mes.año, por ejemplo 05.08.2026|Tag.Monat.Jahr, zum Beispiel 05.08.2026
+Set|Đặt|Appliquer|Aplicar|Übernehmen
+Write the date like 05.08.2026|Hãy viết ngày như 05.08.2026|Écrivez la date comme 05.08.2026|Escriba la fecha así: 05.08.2026|Bitte das Datum so schreiben: 05.08.2026
+Take out of the project|Bỏ khỏi dự án|Retirer du projet|Quitar del proyecto|Aus dem Projekt nehmen
+The file itself stays where it is|Tệp gốc vẫn ở nguyên chỗ cũ|Le fichier lui-même reste à sa place|El archivo se queda donde está|Die Datei selbst bleibt, wo sie ist
+Unmark|Bỏ đánh dấu|Démarquer|Desmarcar|Markierung aufheben
+ (file date, not certain)| (ngày của tệp, chưa chắc)| (date du fichier, incertaine)| (fecha del archivo, no segura)| (Dateidatum, unsicher)
+no place|không có địa điểm|sans lieu|sin lugar|kein Ort
+{0} (from the camera)|{0} (từ máy ảnh)|{0} (d'après l'appareil)|{0} (de la cámara)|{0} (von der Kamera)
+{0} (from the folder name)|{0} (từ tên thư mục)|{0} (d'après le nom du dossier)|{0} (del nombre de la carpeta)|{0} (aus dem Ordnernamen)
+{0} (from a photo taken near that time)|{0} (từ ảnh chụp gần lúc đó)|{0} (d'après une photo prise vers ce moment)|{0} (de una foto tomada hacia esa hora)|{0} (von einem Foto aus dieser Zeit)
+Six photos is the most for one event. Take one out first, or split the event.|Mỗi sự kiện nhiều nhất 6 ảnh. Hãy bỏ bớt một ảnh, hoặc tách sự kiện.|Six photos au plus par événement. Retirez-en une ou divisez l'événement.|Seis fotos es el máximo por evento. Quite una primero o divida el evento.|Höchstens sechs Fotos pro Ereignis. Nehmen Sie erst eins heraus oder teilen Sie das Ereignis.
+Click the most important spot (a face, for example). The photo is then cut around it.|Bấm vào chỗ quan trọng nhất (ví dụ khuôn mặt). Ảnh sẽ được cắt quanh chỗ đó.|Cliquez sur l'endroit le plus important (un visage, par exemple). La photo sera recadrée autour.|Haga clic en el punto más importante (una cara, por ejemplo). La foto se recortará alrededor.|Klicken Sie auf die wichtigste Stelle (zum Beispiel ein Gesicht). Das Foto wird darum herum zugeschnitten.
+Automatic again|Tự động như cũ|De nouveau automatique|Automático otra vez|Wieder automatisch
+Opening…|Đang mở…|Ouverture…|Abriendo…|Wird geöffnet…
+Show the file in its folder|Mở thư mục chứa tệp|Montrer le fichier dans son dossier|Mostrar el archivo en su carpeta|Datei im Ordner zeigen
+Cancel|Hủy|Annuler|Cancelar|Abbrechen
+Start a new project?|Bắt đầu dự án mới?|Commencer un nouveau projet ?|¿Empezar un proyecto nuevo?|Neues Projekt beginnen?
+The project on screen is saved.|Dự án đang mở đã được lưu.|Le projet affiché est enregistré.|El proyecto en pantalla está guardado.|Das angezeigte Projekt ist gespeichert.
+The project on screen is not saved in its own file.\nCancel and use Project → Save if you want to keep it.|Dự án đang mở chưa được lưu thành tệp riêng.\nHãy bấm Hủy rồi chọn Dự án → Lưu nếu bạn muốn giữ lại.|Le projet affiché n'est pas enregistré dans son propre fichier.\nAnnulez puis utilisez Projet → Enregistrer pour le garder.|El proyecto en pantalla no está guardado en su propio archivo.\nCancele y use Proyecto → Guardar si quiere conservarlo.|Das angezeigte Projekt ist nicht in einer eigenen Datei gespeichert.\nZum Behalten abbrechen und Projekt → Speichern wählen.
+Start new|Bắt đầu mới|Commencer|Empezar|Neu beginnen
+Sort everything again?|Sắp xếp lại tất cả?|Tout trier à nouveau ?|¿Ordenar todo de nuevo?|Alles neu sortieren?
+All events are made new from the dates and places.\nTitles and choices you made by hand are replaced. Undo brings them back.|Mọi sự kiện sẽ được tạo lại theo ngày và địa điểm.\nTên và lựa chọn bạn đã sửa tay sẽ bị thay. Bấm Hoàn tác để lấy lại.|Tous les événements sont recréés d'après les dates et les lieux.\nVos titres et choix faits à la main sont remplacés. Annuler les ramène.|Todos los eventos se crean de nuevo a partir de fechas y lugares.\nSe reemplazan los títulos y elecciones hechos a mano. Deshacer los recupera.|Alle Ereignisse werden aus Datum und Ort neu gebildet.\nVon Hand gesetzte Titel und Auswahlen werden ersetzt. Rückgängig holt sie zurück.
+Sort again|Sắp xếp lại|Trier à nouveau|Ordenar de nuevo|Neu sortieren
+Map area|Vùng bản đồ|Zone de la carte|Zona del mapa|Kartenausschnitt
+Automatic: all my places|Tự động: mọi nơi tôi đã đến|Automatique : tous mes lieux|Automático: todos mis lugares|Automatisch: alle meine Orte
+Region|Khu vực|Région|Región|Region
+Country|Quốc gia|Pays|País|Land
+choose…|chọn…|choisir…|elegir…|wählen…
+search|tìm|chercher|buscar|suchen
+Moved or zoomed by hand|Tự di chuyển, phóng to thu nhỏ|Déplacée ou agrandie à la main|Movido o ampliado a mano|Von Hand verschoben oder gezoomt
+⚠  Outside this map: {0}. These events still show, but without a pin.|⚠  Nằm ngoài bản đồ này: {0}. Các sự kiện này vẫn hiện, nhưng không có ghim.|⚠  Hors de cette carte : {0}. Ces événements restent visibles, mais sans épingle.|⚠  Fuera de este mapa: {0}. Estos eventos se muestran igual, pero sin chincheta.|⚠  Außerhalb dieser Karte: {0}. Diese Ereignisse erscheinen trotzdem, aber ohne Nadel.
+Country names|Tên các nước|Noms des pays|Nombres de países|Ländernamen
+Rivers|Sông|Rivières|Ríos|Flüsse
+Hoàng Sa and Trường Sa|Hoàng Sa và Trường Sa|Hoàng Sa et Trường Sa|Hoàng Sa y Trường Sa|Hoàng Sa und Trường Sa
+Provinces and states|Ranh giới các tỉnh, bang|Provinces et régions|Provincias y estados|Provinzen und Bundesländer
+Provinces and states (download below)|Ranh giới các tỉnh, bang (tải ở dưới)|Provinces et régions (à télécharger ci-dessous)|Provincias y estados (descargar abajo)|Provinzen und Bundesländer (unten laden)
+Table|Mặt bàn|Table|Mesa|Tisch
+Wood|Gỗ|Bois|Madera|Holz
+Light|Sáng|Clair|Clara|Hell
+Dark|Tối|Foncé|Oscura|Dunkel
+Decoration|Trang trí|Décoration|Decoración|Dekoration
+Flowers|Hoa|Fleurs|Flores|Blumen
+Christmas|Giáng sinh|Noël|Navidad|Weihnachten
+Map packs|Gói bản đồ|Compléments de carte|Paquetes de mapas|Kartenpakete
+Every country works without a pack. These add more detail and need the internet once.|Nước nào cũng dùng được mà không cần gói. Các gói này thêm chi tiết và chỉ cần mạng một lần.|Tous les pays fonctionnent sans complément. Ceux-ci ajoutent des détails et demandent internet une seule fois.|Todos los países funcionan sin paquete. Estos añaden detalle y necesitan internet una vez.|Jedes Land geht ohne Paket. Diese bringen mehr Details und brauchen einmal Internet.
+Download provinces and states (41 MB)|Tải ranh giới các tỉnh, bang (41 MB)|Télécharger provinces et régions (41 Mo)|Descargar provincias y estados (41 MB)|Provinzen und Bundesländer laden (41 MB)
+Downloading…|Đang tải…|Téléchargement…|Descargando…|Wird geladen…
+Download village names|Tải tên làng xã|Télécharger les noms de villages|Descargar nombres de pueblos|Dorfnamen laden
+Add lines from a .geojson file…|Thêm đường từ tệp .geojson…|Ajouter les lignes d'un fichier .geojson…|Añadir líneas de un archivo .geojson…|Linien aus einer .geojson-Datei hinzufügen…
+Reading the file…|Đang đọc tệp…|Lecture du fichier…|Leyendo el archivo…|Datei wird gelesen…
+Opening|Mở đầu|Ouverture|Apertura|Anfang
+Letter (first card, leave empty to skip)|Lời ngỏ (thẻ đầu tiên, để trống nếu không cần)|Lettre (première carte, laisser vide pour l'omettre)|Carta (primera tarjeta, vacía para omitirla)|Brief (erste Karte, leer lassen zum Weglassen)
+Year or dates|Năm hoặc ngày|Année ou dates|Año o fechas|Jahr oder Daten
+Small line under it|Dòng nhỏ bên dưới|Petite ligne en dessous|Línea pequeña debajo|Kleine Zeile darunter
+Small line above it|Dòng nhỏ bên trên|Petite ligne au-dessus|Línea pequeña encima|Kleine Zeile darüber
+Closing cards|Thẻ kết|Cartes de fin|Tarjetas finales|Schlusskarten
++ Add a card|+ Thêm thẻ|+ Ajouter une carte|+ Añadir una tarjeta|+ Karte hinzufügen
+Music|Nhạc|Musique|Música|Musik
+⚠  This file is not there any more.|⚠  Tệp này không còn ở đó nữa.|⚠  Ce fichier n'est plus là.|⚠  Este archivo ya no está ahí.|⚠  Diese Datei ist nicht mehr da.
+{0} long. It repeats softly if the film is longer.|Dài {0}. Nhạc sẽ lặp lại êm nếu phim dài hơn.|Durée {0}. Elle reprend en douceur si le film est plus long.|Dura {0}. Se repite suavemente si la película es más larga.|{0} lang. Sie wiederholt sich sanft, wenn der Film länger ist.
+Start at|Bắt đầu từ|Commencer à|Empezar en|Beginnen bei
+Let photos arrive on the beat|Cho ảnh xuất hiện theo nhịp nhạc|Faire arriver les photos en rythme|Que las fotos lleguen al ritmo|Fotos im Takt erscheinen lassen
+Listen|Nghe|Écouter|Escuchar|Anhören
+No music chosen yet.|Chưa chọn nhạc.|Pas encore de musique.|Aún no hay música.|Noch keine Musik gewählt.
+Choose music…|Chọn nhạc…|Choisir une musique…|Elegir música…|Musik auswählen…
+Style|Phong cách|Style|Estilo|Stil
+Speed|Tốc độ|Vitesse|Velocidad|Tempo
+Photos per event|Số ảnh mỗi sự kiện|Photos par événement|Fotos por evento|Fotos pro Ereignis
+Used for new sorting.|Dùng cho lần sắp xếp mới.|Utilisé pour le prochain tri.|Se usa al ordenar de nuevo.|Gilt für neues Sortieren.
+Choose photos again for all events|Chọn lại ảnh cho mọi sự kiện|Rechoisir les photos de tous les événements|Elegir de nuevo las fotos de todos los eventos|Fotos für alle Ereignisse neu wählen
+Replaces the photos you picked by hand. Undo in step 2 brings them back.|Thay các ảnh bạn đã tự chọn. Bấm Hoàn tác ở bước 2 để lấy lại.|Remplace les photos choisies à la main. Annuler, à l'étape 2, les ramène.|Reemplaza las fotos elegidas a mano. Deshacer, en el paso 2, las recupera.|Ersetzt von Hand gewählte Fotos. Rückgängig in Schritt 2 holt sie zurück.
+Steady shaky clips|Chống rung đoạn phim|Stabiliser les extraits tremblants|Estabilizar los clips movidos|Verwackelte Clips beruhigen
+Hear the sound of the clips (music goes softer)|Nghe tiếng của đoạn phim (nhạc nhỏ lại)|Entendre le son des extraits (la musique baisse)|Oír el sonido de los clips (la música baja)|Ton der Clips hören (Musik wird leiser)
+Dates and country names in the film|Ngày và tên nước trong phim|Dates et noms de pays dans le film|Fechas y nombres de países en la película|Daten und Ländernamen im Film
+Make the video|Làm video|Créer la vidéo|Crear el vídeo|Video erstellen
+Length: {0}|Độ dài: {0}|Durée : {0}|Duración: {0}|Länge: {0}
+{0} events, {1} photos, {2} clips|{0} sự kiện, {1} ảnh, {2} đoạn phim|{0} événements, {1} photos, {2} extraits|{0} eventos, {1} fotos, {2} clips|{0} Ereignisse, {1} Fotos, {2} Clips
+No music chosen (step 4).|Chưa chọn nhạc (bước 4).|Pas de musique (étape 4).|Sin música (paso 4).|Keine Musik gewählt (Schritt 4).
+Size|Kích cỡ|Taille|Tamaño|Größe
+Full HD 1080p|Full HD 1080p|Full HD 1080p|Full HD 1080p|Full HD 1080p
+Also a small copy for Zalo or WhatsApp|Thêm bản nhỏ để gửi Zalo hoặc WhatsApp|Aussi une petite copie pour Zalo ou WhatsApp|También una copia pequeña para Zalo o WhatsApp|Auch eine kleine Kopie für Zalo oder WhatsApp
+Save as|Lưu thành|Enregistrer sous|Guardar como|Speichern unter
+Change…|Đổi…|Changer…|Cambiar…|Ändern…
+Video|Video|Vidéo|Vídeo|Video
+A video with this name is there already. It will be replaced.|Đã có video trùng tên. Video đó sẽ bị thay.|Une vidéo porte déjà ce nom. Elle sera remplacée.|Ya hay un vídeo con este nombre. Se reemplazará.|Ein Video mit diesem Namen gibt es schon. Es wird ersetzt.
+Quick preview with music|Xem nhanh có nhạc|Aperçu rapide avec musique|Vista rápida con música|Schnellvorschau mit Musik
+A small, fast version that opens in your player|Bản nhỏ, làm nhanh, mở bằng trình phát của bạn|Une petite version rapide qui s'ouvre dans votre lecteur|Una versión pequeña y rápida que se abre en su reproductor|Eine kleine, schnelle Fassung, die in Ihrem Player öffnet
+Your video is ready|Video của bạn đã xong|Votre vidéo est prête|Su vídeo está listo|Ihr Video ist fertig
+▶ Watch|▶ Xem|▶ Regarder|▶ Ver|▶ Ansehen
+Show in folder|Mở thư mục|Montrer dans le dossier|Mostrar en la carpeta|Im Ordner zeigen
+⏸ Pause|⏸ Tạm dừng|⏸ Pause|⏸ Pausa|⏸ Pause
+▶ Play|▶ Phát|▶ Lire|▶ Reproducir|▶ Abspielen
+Go to event…|Đến sự kiện…|Aller à l'événement…|Ir al evento…|Zum Ereignis…
+You changed something.|Bạn vừa thay đổi.|Vous avez fait un changement.|Ha cambiado algo.|Sie haben etwas geändert.
+Refresh the preview|Làm mới bản xem thử|Actualiser l'aperçu|Actualizar la vista previa|Vorschau erneuern
+The preview is silent and a little rough. The finished video is sharp and smooth.|Bản xem thử không có tiếng và hơi thô. Video hoàn chỉnh sẽ nét và mượt.|L'aperçu est muet et un peu grossier. La vidéo finale est nette et fluide.|La vista previa no tiene sonido y es algo tosca. El vídeo final es nítido y fluido.|Die Vorschau ist stumm und etwas grob. Das fertige Video ist scharf und flüssig.
+Preparing…|Đang chuẩn bị…|Préparation…|Preparando…|Wird vorbereitet…
+Show the preview|Hiện bản xem thử|Montrer l'aperçu|Mostrar la vista previa|Vorschau zeigen
+ffmpeg is missing. Keep the 'tools' folder beside the app.|Thiếu ffmpeg. Hãy để thư mục 'tools' cạnh ứng dụng.|ffmpeg est introuvable. Gardez le dossier « tools » à côté de l'application.|Falta ffmpeg. Mantenga la carpeta «tools» junto a la aplicación.|ffmpeg fehlt. Der Ordner „tools“ muss neben der App bleiben.
+Listening for the beat…|Đang nghe nhịp nhạc…|Recherche du rythme…|Buscando el ritmo…|Takt wird gesucht…
+Steadying the clips…|Đang chống rung đoạn phim…|Stabilisation des extraits…|Estabilizando los clips…|Clips werden beruhigt…
+The music file is not there any more: {0}|Tệp nhạc không còn ở đó: {0}|Le fichier de musique n'est plus là : {0}|El archivo de música ya no está: {0}|Die Musikdatei ist nicht mehr da: {0}
+Drawing the film…|Đang vẽ phim…|Dessin du film…|Dibujando la película…|Film wird gezeichnet…
+Drawing the film… about {0} left|Đang vẽ phim… còn khoảng {0}|Dessin du film… encore {0} environ|Dibujando la película… quedan unos {0}|Film wird gezeichnet… noch etwa {0}
+The video could not be written. {0}|Không ghi được video. {0}|La vidéo n'a pas pu être écrite. {0}|No se pudo escribir el vídeo. {0}|Das Video konnte nicht geschrieben werden. {0}
+The video is ready but could not be renamed (is the old one open?): {0}|Video đã xong nhưng không đổi tên được (video cũ đang mở?): {0}|La vidéo est prête mais n'a pas pu être renommée (l'ancienne est-elle ouverte ?) : {0}|El vídeo está listo, pero no se pudo renombrar (¿está abierto el anterior?): {0}|Das Video ist fertig, konnte aber nicht umbenannt werden (ist das alte geöffnet?): {0}
+The small copy could not be made.|Không làm được bản nhỏ.|La petite copie n'a pas pu être créée.|No se pudo crear la copia pequeña.|Die kleine Kopie konnte nicht erstellt werden.
+Preparing the music…|Đang chuẩn bị nhạc…|Préparation de la musique…|Preparando la música…|Musik wird vorbereitet…
+The music file could not be read.|Không đọc được tệp nhạc.|Le fichier de musique n'a pas pu être lu.|No se pudo leer el archivo de música.|Die Musikdatei konnte nicht gelesen werden.
+The download tool (curl) was not found.|Không tìm thấy công cụ tải (curl).|L'outil de téléchargement (curl) est introuvable.|No se encontró la herramienta de descarga (curl).|Das Download-Werkzeug (curl) wurde nicht gefunden.
+The download did not work. Check the internet connection. {0}|Không tải được. Hãy kiểm tra kết nối mạng. {0}|Le téléchargement a échoué. Vérifiez la connexion internet. {0}|La descarga no funcionó. Compruebe la conexión a internet. {0}|Der Download hat nicht geklappt. Bitte die Internetverbindung prüfen. {0}
+Downloading borders of provinces and states…|Đang tải ranh giới các tỉnh, bang…|Téléchargement des provinces et régions…|Descargando provincias y estados…|Provinzen und Bundesländer werden geladen…
+Preparing the pack…|Đang chuẩn bị gói…|Préparation du complément…|Preparando el paquete…|Paket wird vorbereitet…
+Provinces and states are ready ({0} areas).|Ranh giới các tỉnh, bang đã sẵn sàng ({0} vùng).|Provinces et régions prêtes ({0} zones).|Provincias y estados listos ({0} zonas).|Provinzen und Bundesländer sind bereit ({0} Gebiete).
+{0} shapes were added to the map lines.|Đã thêm {0} hình vào đường trên bản đồ.|{0} formes ajoutées aux lignes de la carte.|Se añadieron {0} formas a las líneas del mapa.|{0} Formen wurden zu den Kartenlinien hinzugefügt.
+Downloading detailed place names…|Đang tải địa danh chi tiết…|Téléchargement des noms de lieux détaillés…|Descargando nombres de lugares detallados…|Genaue Ortsnamen werden geladen…
+The pack is damaged: {0}|Gói bị hỏng: {0}|Le complément est endommagé : {0}|El paquete está dañado: {0}|Das Paket ist beschädigt: {0}
+Detailed place names are ready.|Địa danh chi tiết đã sẵn sàng.|Les noms de lieux détaillés sont prêts.|Los nombres de lugares detallados están listos.|Genaue Ortsnamen sind bereit.
+Place names: {0}|Địa danh: {0}|Noms de lieux : {0}|Nombres de lugares: {0}|Ortsnamen: {0}
+Own map lines: {0}|Đường tự thêm: {0}|Lignes ajoutées : {0}|Líneas propias: {0}|Eigene Linien: {0}
+There is nothing to show yet. Add photos, and keep at least one event switched on.|Chưa có gì để xem. Hãy thêm ảnh và bật ít nhất một sự kiện.|Rien à montrer pour l'instant. Ajoutez des photos et gardez au moins un événement activé.|Aún no hay nada que mostrar. Añada fotos y deje al menos un evento activado.|Noch nichts zu zeigen. Fügen Sie Fotos hinzu und lassen Sie mindestens ein Ereignis eingeschaltet.
+Painting the map…|Đang vẽ bản đồ…|Peinture de la carte…|Pintando el mapa…|Karte wird gemalt…
+Preparing the pictures…|Đang chuẩn bị ảnh…|Préparation des images…|Preparando las imágenes…|Bilder werden vorbereitet…
+Can't open {0}|Không mở được {0}|Impossible d'ouvrir {0}|No se puede abrir {0}|{0} lässt sich nicht öffnen
+This is not a GeoJSON file: {0}|Đây không phải tệp GeoJSON: {0}|Ce n'est pas un fichier GeoJSON : {0}|Este no es un archivo GeoJSON: {0}|Das ist keine GeoJSON-Datei: {0}
+No lines or areas were found in this file.|Không thấy đường hay vùng nào trong tệp này.|Aucune ligne ni zone trouvée dans ce fichier.|No se encontraron líneas ni zonas en este archivo.|In dieser Datei wurden keine Linien oder Flächen gefunden.
+This project file can't be read: {0}|Không đọc được tệp dự án này: {0}|Ce fichier de projet est illisible : {0}|No se puede leer este archivo de proyecto: {0}|Diese Projektdatei kann nicht gelesen werden: {0}
+{0} added, {1} could not be read (listed under Photos)|Đã thêm {0}, không đọc được {1} (xem danh sách ở bước Ảnh)|{0} ajoutés, {1} illisibles (liste sous Photos)|{0} añadidos, {1} no se pudieron leer (lista en Fotos)|{0} hinzugefügt, {1} nicht lesbar (Liste unter Fotos)
+{0} added.|Đã thêm {0}.|{0} ajoutés.|{0} añadidos.|{0} hinzugefügt.
+City|Thành phố|Ville|Ciudad|Stadt
+House|Ngôi nhà|Maison|Casa|Haus
+Old town|Phố cổ|Vieille ville|Casco antiguo|Altstadt
+Market hall|Chợ|Halle de marché|Mercado|Markthalle
+Pagoda|Chùa|Pagode|Pagoda|Pagode
+Church|Nhà thờ|Église|Iglesia|Kirche
+Castle|Lâu đài|Château|Castillo|Burg
+Beach|Bãi biển|Plage|Playa|Strand
+Boat|Thuyền|Bateau|Barco|Boot
+Karst peaks|Núi đá vôi|Pics karstiques|Picos kársticos|Karstberge
+Green hills|Đồi xanh|Collines vertes|Colinas verdes|Grüne Hügel
+Camping|Cắm trại|Camping|Acampada|Zelten
+Turtle Tower (Hà Nội)|Tháp Rùa (Hà Nội)|Tour de la Tortue (Hà Nội)|Torre de la Tortuga (Hà Nội)|Schildkrötenturm (Hà Nội)
+Dragon Bridge (Đà Nẵng)|Cầu Rồng (Đà Nẵng)|Pont du Dragon (Đà Nẵng)|Puente del Dragón (Đà Nẵng)|Drachenbrücke (Đà Nẵng)
+Slow and calm|Chậm và êm|Lente et calme|Lenta y tranquila|Langsam und ruhig
+Medium|Vừa|Moyenne|Media|Mittel
+Lively|Nhanh, vui|Vive|Animada|Lebhaft
+Vietnam|Việt Nam|Vietnam|Vietnam|Vietnam
+South-East Asia|Đông Nam Á|Asie du Sud-Est|Sudeste Asiático|Südostasien
+East Asia|Đông Á|Asie de l'Est|Asia Oriental|Ostasien
+India|Ấn Độ|Inde|India|Indien
+Asia|Châu Á|Asie|Asia|Asien
+Europe|Châu Âu|Europe|Europa|Europa
+Western Europe|Tây Âu|Europe de l'Ouest|Europa Occidental|Westeuropa
+Mediterranean|Địa Trung Hải|Méditerranée|Mediterráneo|Mittelmeer
+Africa|Châu Phi|Afrique|África|Afrika
+North America|Bắc Mỹ|Amérique du Nord|Norteamérica|Nordamerika
+South America|Nam Mỹ|Amérique du Sud|Sudamérica|Südamerika
+Australia & New Zealand|Úc và New Zealand|Australie et Nouvelle-Zélande|Australia y Nueva Zelanda|Australien und Neuseeland
+Vietnam – Europe|Việt Nam – châu Âu|Vietnam – Europe|Vietnam – Europa|Vietnam – Europa
+Whole world|Cả thế giới|Monde entier|Todo el mundo|Ganze Welt
+January|Tháng 1|Janvier|Enero|Januar
+February|Tháng 2|Février|Febrero|Februar
+March|Tháng 3|Mars|Marzo|März
+April|Tháng 4|Avril|Abril|April
+May|Tháng 5|Mai|Mayo|Mai
+June|Tháng 6|Juin|Junio|Juni
+July|Tháng 7|Juillet|Julio|Juli
+August|Tháng 8|Août|Agosto|August
+September|Tháng 9|Septembre|Septiembre|September
+October|Tháng 10|Octobre|Octubre|Oktober
+November|Tháng 11|Novembre|Noviembre|November
+December|Tháng 12|Décembre|Diciembre|Dezember
+About and contact|Giới thiệu và liên hệ|À propos et contact|Acerca de y contacto|Über die App und Kontakt
+Version {0}|Phiên bản {0}|Version {0}|Versión {0}|Version {0}
+A free app by PureEye. Share it with anyone you like.|Ứng dụng miễn phí của PureEye. Bạn cứ chia sẻ cho mọi người.|Une application gratuite de PureEye. Partagez-la avec qui vous voulez.|Una aplicación gratuita de PureEye. Compártala con quien quiera.|Eine kostenlose App von PureEye. Teilen Sie sie, mit wem Sie möchten.
+It works offline. Your photos never leave this computer.|Ứng dụng chạy không cần mạng. Ảnh của bạn không rời khỏi máy này.|Elle fonctionne hors ligne. Vos photos ne quittent jamais cet ordinateur.|Funciona sin conexión. Sus fotos nunca salen de este ordenador.|Sie arbeitet offline. Ihre Fotos verlassen diesen Computer nie.
+Contact: pureeye.art|Liên hệ: pureeye.art|Contact : pureeye.art|Contacto: pureeye.art|Kontakt: pureeye.art
+GitHub: source code and new versions|GitHub: mã nguồn và phiên bản mới|GitHub : code source et nouvelles versions|GitHub: código fuente y nuevas versiones|GitHub: Quellcode und neue Versionen
+Report a problem or suggest an idea|Báo lỗi hoặc góp ý|Signaler un problème ou proposer une idée|Informar de un problema o sugerir una idea|Problem melden oder Idee vorschlagen
+These links open in your browser.|Các liên kết này mở trong trình duyệt.|Ces liens s'ouvrent dans votre navigateur.|Estos enlaces se abren en su navegador.|Diese Links öffnen sich in Ihrem Browser.
+Maps: Natural Earth. Place names: GeoNames (CC BY 4.0). Video: FFmpeg (GPL).|Bản đồ: Natural Earth. Địa danh: GeoNames (CC BY 4.0). Video: FFmpeg (GPL).|Cartes : Natural Earth. Noms de lieux : GeoNames (CC BY 4.0). Vidéo : FFmpeg (GPL).|Mapas: Natural Earth. Nombres de lugares: GeoNames (CC BY 4.0). Vídeo: FFmpeg (GPL).|Karten: Natural Earth. Ortsnamen: GeoNames (CC BY 4.0). Video: FFmpeg (GPL).
+Dear friends,\nthis is our journey.|Các anh chị em thân mến,\nđây là hành trình của chúng ta.|Chers amis,\nvoici notre voyage.|Queridos amigos:\neste es nuestro viaje.|Liebe Freunde,\ndas ist unsere Reise.
+Our Year Together|Một năm bên nhau|Notre année ensemble|Nuestro año juntos|Unser gemeinsames Jahr
+Thank you\nfor all these days together.|Cảm ơn tất cả\nvì những ngày bên nhau.|Merci\npour tous ces jours ensemble.|Gracias\npor todos estos días juntos.|Danke\nfür all die gemeinsamen Tage.
+Contact|Liên hệ|Contact|Contacto|Kontakt
