@@ -1,4 +1,4 @@
-**New in 2.0.0: Journey Map Video is now Memory Film Studio**
+**New in version 2: Journey Map Video is now Memory Film Studio**
 
 - **Ten film styles** instead of one: journey map, photo garland, river lanterns, pop-up book, travel sketchbook, train window, memory tree, star map, old slide show, walk through a gallery. Pick one from small moving pictures.
 - **Twelve free music tracks** in the app, made for it. Use them in any video, also on YouTube.
